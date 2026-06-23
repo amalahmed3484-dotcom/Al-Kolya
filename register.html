@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة تسجيل الاستمارة الإلكترونية الرسمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .universal-sticky-footer {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: #090D1A; color: #fff; text-align: center;
+    padding: 8px 10px; font-size: 12px; font-weight: 700;
+    border-top: 1px solid rgba(79, 172, 254, 0.3); z-index: 999999;
+}
+        :root {
+            --primary-color: #1b2a3a;
+            --accent-color: #00a4ef;
+            --bg-color: #f4f6f9;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-color); color: #333; }
+
+        .ministry-header {
+            background-color: #fff; padding: 15px 50px; display: flex;
+            justify-content: space-between; align-items: center;
+            border-bottom: 3px solid var(--primary-color); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .ministry-title h2 { font-size: 18px; font-weight: 900; color: var(--primary-color); }
+        .ministry-title p { font-size: 12px; color: #7f8c8d; }
+        .portal-container { max-width: 900px; margin: 40px auto; padding: 20px; }
+
+        .ms-login-card {
+            background: #fff; max-width: 450px; margin: 60px auto; padding: 44px;
+            border: 1px solid #cbd5e1; box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-radius: 2px;
+        }
+        .ms-logo { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+        .ms-square { width: 11px; height: 11px; display: inline-block; }
+        .ms-title { font-size: 24px; font-weight: 600; color: #1b1b1b; margin-bottom: 16px; }
+        .ms-input {
+            width: 100%; padding: 6px 10px; border: none; border-bottom: 1px solid #666;
+            font-size: 16px; margin-bottom: 20px; outline: none; color: #000 !important; background-color: #fff !important;
+        }
+        .ms-btn-primary {
+            background-color: #0067b8; color: #fff; padding: 6px 20px; border: none; min-width: 108px; cursor: pointer; font-size: 15px;
+        }
+
+        .form-card { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color); }
+        .form-section-title { color: var(--primary-color); margin: 25px 0 15px 0; border-bottom: 2px solid #eaedf2; padding-bottom: 8px; font-size: 18px; font-weight: 700; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #4a5568; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px;
+            color: #000000 !important; background-color: #ffffff !important; outline: none; transition: 0.2s;
+        }
+        .flex-row { display: flex; gap: 20px; }
+        .flex-row .input-group { flex: 1; }
+        .submit-btn { background: var(--primary-color); color: white; border: none; width: 100%; padding: 15px; font-size: 16px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+        .submit-btn:hover { background: #111b24; }
+        .success-box { text-align: center; color: #2ecc71; padding: 30px; }
+        .print-btn { background: #27ae60; color: white; border: none; width: 100%; padding: 15px; font-size: 16px; font-weight: 700; border-radius: 6px; cursor: pointer; margin-top: 15px; }
+
+        /* ==================== تنسيقات الطباعة ==================== */
+        .print-only { display: none; }
+
+       @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .ministry-header, .portal-container { display: none !important; }
+            .print-only { display: block !important; }
+            .print-page {
+                width: 210mm; min-height: 297mm; padding: 15mm 15mm; margin: 0 auto;
+                page-break-after: always; box-sizing: border-box; background: #fff; color: #000;
+                font-family: 'Times New Roman', 'Cairo', serif; line-height: 1.6; overflow: hidden;
+            }
+            .print-page:last-child { page-break-after: auto; }
+            .official-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+            .header-right { text-align: right; font-size: 14px; font-weight: bold; }
+            .header-left-photo { border: 2px solid #000; width: 110px; height: 140px; text-align: center; display: flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold; overflow: hidden; }
+            .header-left-photo img { width: 100%; height: 100%; object-fit: cover; }
+            .exam-info-line { display: flex; justify-content: space-between; border: 1px solid #000; padding: 8px; margin-bottom: 20px; font-size: 14px; font-weight: bold; }
+            .numbered-list { margin-top: 15px; }
+            .list-item { display: flex; margin-bottom: 10px; font-size: 15px; align-items: baseline; }
+            .item-label { font-weight: bold; white-space: nowrap; }
+            .item-dots { flex-grow: 1; border-bottom: 1px dotted #000; padding-right: 10px; font-weight: bold; color: #000; }
+            .seal-container { display: flex; justify-content: space-between; margin-top: 20px; padding: 10px 0; }
+            .seal-circle { border: 2px dashed #000; width: 90px; height: 90px; border-radius: 50%; text-align: center; padding-top: 30px; font-size: 12px; font-weight: bold; }
+            .declaration-box { border: 1px solid #000; padding: 10px; margin-top: 15px; font-size: 14px; }
+            .grades-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: center; }
+            .grades-table th, .grades-table td { border: 1px solid #000; padding: 6px; font-size: 14px; }
+            .evaluation-large-box { border: 1px solid #000; width: 100px; height: 60px; margin: 0 auto; }
+            .main-title-p3 { text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 20px; }
+            .grid-two-columns { display: flex; gap: 20px; margin-top: 15px; }
+            .column-table { flex: 1; width: 50%; border-collapse: collapse; }
+            .column-table th, .column-table td { border: 1px solid #000; padding: 6px; text-align: center; font-size: 13px; }
+            .footer-signatures { display: flex; justify-content: space-between; margin-top: 30px; font-weight: bold; font-size: 13px; }
+        }
+
+        /* ==================== تنسيقات شاشة الحساب الموحد ==================== */
+        .landing-page-wrapper { max-width: 800px; margin: 60px auto; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 5px solid var(--primary-color); }
+        .landing-header { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #f0f2f5; }
+        .landing-header img { width: 60px; height: 60px; object-fit: contain; }
+        .landing-header h1 { font-size: 24px; font-weight: 900; color: var(--primary-color); }
+        .animated-text-container { position: relative; height: 120px; text-align: center; margin-bottom: 40px; }
+        .anim-text-slide { position: absolute; width: 100%; top: 0; left: 0; opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+        .anim-text-slide.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .anim-text-slide h3 { font-size: 22px; color: #00a4ef; margin-bottom: 10px; font-weight: 800; }
+        .anim-text-slide p { color: #555; font-size: 15px; line-height: 1.6; font-weight: 600; }
+        .landing-buttons { display: flex; gap: 20px; justify-content: center; }
+        .landing-btn { flex: 1; max-width: 250px; padding: 15px 20px; font-size: 18px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-account { background: #00a4ef; color: white; box-shadow: 0 4px 15px rgba(0, 164, 239, 0.3); }
+        .btn-account:hover { background: #008ac9; transform: translateY(-3px); }
+        .btn-form { background: var(--primary-color); color: white; box-shadow: 0 4px 15px rgba(27, 42, 58, 0.3); }
+        .btn-form:hover { background: #111b24; transform: translateY(-3px); }
+        .mock-data-box { background: #f8f9fa; border: 1px dashed #cbd5e1; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .mock-data-box h4 { color: var(--primary-color); margin-bottom: 5px; }
+        .mock-data-box p { color: #666; font-size: 14px; font-weight: bold; }
+   .scroll-to-top {
+    position: fixed;
+    bottom: 55px; /* مرفوع لتجنب الفوتر */
+    right: 20px;
+    background: linear-gradient(135deg, #1a365d, #0d1b2a);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 100000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scroll-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, #2a4a7f, #1a365d);
+}
+
+@media (max-width: 768px) {
+    .scroll-to-top {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        bottom: 50px;
+        right: 15px;
+    }
+}
+   </style>
+</head>
+<body>
+<button id="scrollToTopBtn" class="scroll-to-top" title="العودة للأعلى">
+    <i class="fas fa-arrow-up"></i>
+</button>
+    <header class="ministry-header">
+        <div class="ministry-brand">
+            <div class="ministry-title">
+                <h2>وزارة التعليم العالي والبحث العلمي</h2>
+                <p>البوابة الإلكترونية الموحدة لتسجيل الاستمارات الرسمية</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="portal-container">
+        
+        <div id="step-landing" class="landing-page-wrapper">
+            <div class="landing-header">
+                <img src="images.jpg" alt="لوجو الكلية">
+                <h1>الحساب الكلية الموحد (للخدمات الالكترونية)</h1>
+            </div>
+            <div class="animated-text-container">
+                <div class="anim-text-slide active" id="text-slide-1">
+                    <h3>تفعيل الحساب الموحد لأول مرة</h3>
+                    <p>يوفر الموقع آلية مميكنة للخدمة الذاتية للطلبة لإصدار الحساب والإستفادة من Office365</p>
+                </div>
+                <div class="anim-text-slide" id="text-slide-2">
+                    <h3>تغير كلمة المرور للحساب الموحد</h3>
+                    <p>يوفر الموقع آلية مميكنة للتغير فى حالة التفعيل المسبق، وإذا نسيت كلمة المرور يمكنك إنشاء كلمة مرور جديدة</p>
+                </div>
+            </div>
+            <div class="landing-buttons">
+                <button class="landing-btn btn-account" id="goToAccountFlow"><i class="fa-solid fa-user-shield"></i> حساب الطالب</button>
+                <button class="landing-btn btn-form" id="goToFormFlow"><i class="fa-solid fa-file-signature"></i> تسجيل الاستمارة</button>
+            </div>
+        </div>
+
+        <div id="step-initial-auth" class="form-card" style="max-width: 550px; margin: 40px auto; display: none;">
+            <h2 style="text-align: center; color: var(--primary-color); font-weight: 900; margin-bottom: 10px;">التحقق من هوية الطالب للاستمارة</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px; font-size: 14px; font-weight: bold;">يرجى إدخال الرقم القومي وكود الطالب للمتابعة لـ Office 365</p>
+            <div class="input-group">
+                <label style="color: var(--primary-color);">الرقم القومي (14 رقم)</label>
+                <input type="text" id="authNationalId" placeholder="أدخل الرقم القومي كاملاً" maxlength="14" required style="border-color: #00a4ef;">
+            </div>
+            <div class="input-group">
+                <label style="color: var(--primary-color);">كود الطالب</label>
+                <input type="number" id="authStudentCode" placeholder="أدخل الكود الخاص بك" required style="border-color: #00a4ef;">
+            </div>
+            <button type="button" id="authNextBtn" class="submit-btn" style="background: #00a4ef;">
+                التحقق والمتابعة <i class="fa-solid fa-arrow-left" style="margin-right: 8px;"></i>
+            </button>
+        </div>
+
+        <div id="step-ms" class="ms-login-card" style="display: none;">
+            <div class="ms-logo">
+                <svg class="ms-square" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+                <span style="font-size: 16px; font-weight: 600; color: #5e5e5e;">Microsoft</span>
+            </div>
+            <div id="ms-email-stage">
+                <h2 class="ms-title">تسجيل الدخول</h2>
+                <input type="email" id="ms-email-input" class="ms-input" placeholder="البريد الإلكتروني الموحد للطالب">
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" id="ms-next-btn" class="ms-btn-primary">التالي</button>
+                </div>
+            </div>
+            <div id="ms-password-stage" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                    <i class="fa-solid fa-arrow-left" style="cursor: pointer;" onclick="document.getElementById('ms-password-stage').style.display='none'; document.getElementById('ms-email-stage').style.display='block';"></i>
+                    <span id="display-selected-email" style="font-weight: 600;"></span>
+                </div>
+                <h2 class="ms-title">إدخال كلمة المرور</h2>
+                <input type="password" id="ms-password-input" class="ms-input" placeholder="كلمة المرور">
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="button" id="ms-login-btn" class="ms-btn-primary">تسجيل الدخول</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-form" class="form-card" style="display: none;">
+            <form id="studentRegistrationForm">
+                <div style="background: #eaf4ff; padding: 15px; border-radius: 8px; border: 1px solid #b6e0ff; margin-bottom: 30px; text-align: center;">
+                    <h3 style="color: #0067b8; font-size: 16px;">تم تسجيل الدخول بنجاح بحساب Office 365</h3>
+                    <p style="font-size: 13px; color: #555;">الرجاء استكمال بيانات الاستمارة بدقة</p>
+                </div>
+
+                <div class="form-section-title">أولاً: بيانات الامتحان الأساسية</div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>صورة الطالب (خلفية بيضاء 4×6)</label>
+                        <input type="file" id="stuPhoto" accept="image/*" required>
+                    </div>
+                    <div class="input-group">
+                        <label>سنة الامتحان</label>
+                        <input type="text" id="examYear" placeholder="مثال: ٢٠٢٥ / ٢٠٢٦" required>
+                    </div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>الدور</label>
+                        <select id="examSession" required>
+                            <option value="" selected disabled hidden></option>
+                            <option value="الأول">الأول</option>
+                            <option value="الثاني">الثاني</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>رقم الجلوس</label>
+                        <input type="number" id="stuSeatNumber">
+                    </div>
+                </div>
+
+                <div class="form-section-title">ثانياً: البيانات الشخصية للطالب وولي الأمر</div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>اسم الطالب رباعي (عربي)</label>
+                        <input type="text" id="stuNameAr" required>
+                    </div>
+                    <div class="input-group">
+                        <label>اسم الطالب رباعي (إنجليزي)</label>
+                        <input type="text" id="stuNameEn" required>
+                    </div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>اسم ولي الأمر (عربي)</label>
+                        <input type="text" id="parentNameAr" required>
+                    </div>
+                    <div class="input-group">
+                        <label>اسم ولي الأمر (إنجليزي)</label>
+                        <input type="text" id="parentNameEn" required>
+                    </div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>الجنسية</label>
+                        <input type="text" id="stuNationality"  required>
+                    </div>
+                    <div class="input-group">
+                        <label>الديانة</label>
+                        <select id="stuReligion" required>
+                            <option value="" selected disabled hidden></option>
+                            <option value="مسلم">مسلم</option>
+                            <option value="مسيحي">مسيحي</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>النوع</label>
+                        <select id="stuGender" required>
+                            <option value="" selected disabled hidden></option>
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-title">ثالثاً: بيانات الميلاد والرقم القومي</div>
+                <div class="flex-row">
+                    <div class="input-group"><label>قرية / بندر الميلاد</label><input type="text" id="birthVillage" required></div>
+                    <div class="input-group"><label>المركز / القسم</label><input type="text" id="birthDistrict" required></div>
+                    <div class="input-group"><label>المحافظة</label><input type="text" id="birthGov" required></div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-group"><label>يوم الميلاد</label><input type="number" id="birthDay" min="1" max="31" required></div>
+                    <div class="input-group"><label>شهر الميلاد</label><input type="number" id="birthMonth" min="1" max="12" required></div>
+                    <div class="input-group"><label>سنة الميلاد</label><input type="number" id="birthYear" min="1900" max="2100" required></div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>الرقم القومي</label>
+                        <input type="text" id="stuNationalId" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>كود الطالب</label>
+                        <input type="text" id="stuCode" readonly>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>عنوان الطالب الخاص بالكامل للمكاتبات السريعة</label>
+                    <input type="text" id="stuAddress" required placeholder="العنوان التفصيلي الحالي">
+                </div>
+
+                <div class="form-section-title">رابعاً: بيانات المعهد والقيد الأكاديمي</div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>المعهد الفني</label>
+                        <input type="text" id="instName" required>
+                    </div>
+                    <div class="input-group">
+                        <label>القسم / التخصص الدراسي</label>
+                        <input type="text" id="stuDept" required>
+                    </div>
+                </div>
+
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>اللغة الأجنبية للطالب</label>
+                        <select id="stuLang" required>
+                            <option value="" selected disabled hidden></option>
+                            <option value="الإنجليزية">الإنجليزية</option>
+                            <option value="الفرنسية">الفرنسية</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>عدد سنوات دخول امتحان الشهادة</label>
+                        <input type="number" id="examAttempts" required placeholder="مستجد = 1 / باقي اعادة = 2">
+                    </div>
+                    <div class="input-group">
+                        <label>تاريخ حصوله على الثانوية العامة</label>
+                        <input type="text" id="highSchoolDate" required placeholder="السنة / الدور">
+                    </div>
+                </div>
+
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>تاريخ ورقم قسيمة سداد الرسوم</label>
+                        <input type="text" id="feesReceipt" required placeholder="رقم القسيمة: ..... بتاريخ: .....">
+                    </div>
+                    <div class="input-group">
+                        <label>تاريخ تحرير الاستمارة الحالي</label>
+                        <input type="text" id="formCreationDate" required >
+                    </div>
+                </div>
+
+                <div class="form-section-title">خامساً: حالة القيد ومواد التخلف والرسوب</div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>الصف الثالث</label>
+                        <input type="text" id="year3_1" placeholder="مثال: ٢٠٢٥ / ٢٠٢٦">
+                    </div>
+                    <div class="input-group">
+                        <label>الصف الثاني (دبلوم)</label>
+                        <input type="text" id="year2_1" placeholder="مثال: ٢٠٢٤ / ٢٠٢٥">
+                    </div>
+                </div>
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>مواد تخلف الصف الأول (في حالة اكثر من مادة افصل بـ فاصلة)</label>
+                        <input type="text" id="failedSubj1" placeholder="في حالة الرسوب في مادة او 2">
+                    </div>
+                    <div class="input-group">
+                        <label>مواد رسوب الصف الثاني (دبلوم)</label>
+                        <input type="text" id="failedSubj2" placeholder="مادة 1, مادة 2">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>حالة الغياب:</label>
+                    <div style="display: flex; gap: 20px; margin-bottom: 10px;">
+                        <label><input type="radio" name="absenceReason" id="noExcuseCheck" value="بدون عذر" onclick="document.getElementById('excuseInputGroup').style.display='none'"> بدون عذر</label>
+                        <label><input type="radio" name="absenceReason" id="withExcuseCheck" value="بعذر مقبول" onclick="document.getElementById('excuseInputGroup').style.display='block'"> بعذر مقبول</label>
+                    </div>
+                </div>
+                <div class="input-group" id="excuseInputGroup" style="display: none;">
+                    <label>يرجى كتابة العذر:</label>
+                    <input type="text" id="studentExcuse" placeholder="اكتب العذر هنا بالتفصيل...">
+                </div>
+                
+                <button type="submit" id="saveDataBtn" class="submit-btn">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> حفظ البيانات بشكل نهائي وتجهيز الـ 3 ورقات
+                </button>
+            </form>
+            
+            <div id="successMessage" style="display: none;" class="success-box">
+                <i class="fa-solid fa-circle-check" style="font-size: 55px; margin-bottom: 15px;"></i>
+                <h3 style="font-weight: bold; font-size: 20px; margin-bottom: 10px;">تم حفظ البيانات بنجاح!</h3>
+                <p style="color:#555; margin-bottom: 20px;">الآن يمكنك طباعة الاستمارة الرسمية المكونة من الـ 3 صفحات الحكومية المتطابقة بالكامل.</p>
+                <button type="button" id="printFormBtn" class="print-btn">
+                    <i class="fa-solid fa-print"></i> طباعة الاستمارة الحكومية (3 ورقات)
+                </button>
+            </div>
+        </div>
+
+        <div id="step-acc-verify" class="form-card" style="max-width: 550px; margin: 40px auto; display: none;">
+            <h2 style="text-align: center; color: #00a4ef; font-weight: 900; margin-bottom: 20px;">التحقق لإنشاء/تعديل الحساب</h2>
+            <div class="input-group"><label>الرقم القومي (14 رقم)</label><input type="text" id="accNationalId" placeholder="أدخل الرقم القومي" maxlength="14"></div>
+            <div class="input-group"><label>كود الطالب</label><input type="number" id="accStudentCode" placeholder="أدخل الكود الخاص بك"></div>
+            <button type="button" id="accVerifyBtn" class="submit-btn" style="background: #00a4ef;">التحقق من البيانات</button>
+        </div>
+       <div id="step-acc-contact" class="form-card" style="max-width: 550px; margin: 40px auto; display: none;">
+            <div class="mock-data-box"><h4 id="mockStudentName">اسم الطالب: </h4><p id="mockInstituteName">المعهد: </p></div>
+            <p style="text-align: center; color: #e74c3c; font-weight: bold; font-size: 13px; margin-bottom: 15px;">يجب إدخال بياناتك بشكل صحيح لاستقبال كود التفعيل</p>
+            
+            <div class="input-group"><label>رقم الموبايل</label><input type="tel" id="accPhone" placeholder="أدخل رقم الموبايل"></div>
+            <div class="input-group"><label>البريد الإلكتروني</label><input type="email" id="accEmail" placeholder="أدخل البريد الإلكتروني"></div>
+            <div class="input-group"><label>تأكيد البريد الإلكتروني</label><input type="email" id="accConfirmEmail" placeholder="أعد إدخال البريد الإلكتروني"></div>
+            
+            <div class="input-group"><label>كلمة المرور الجديدة (للحساب الموحد)</label><input type="password" id="accNewPassword" placeholder="اكتب كلمة سر قوية"></div>
+            <div class="input-group"><label>تأكيد كلمة المرور</label><input type="password" id="accConfirmPassword" placeholder="أعد إدخال كلمة المرور"></div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" id="accSendCodeEmailBtn" class="submit-btn" style="background: #00a4ef; margin-top: 0; font-size: 14px;">إرسال التفعيل للإيميل <i class="fa-solid fa-envelope"></i></button>
+                <button type="button" id="accSendCodeMobileBtn" class="submit-btn" style="background: #27ae60; margin-top: 0; font-size: 14px;">إرسال التفعيل للموبايل <i class="fa-solid fa-mobile-screen"></i></button>
+            </div>
+        </div>
+        <div id="step-acc-otp" class="form-card" style="max-width: 550px; margin: 40px auto; display: none;">
+            <h2 style="text-align: center; color: var(--primary-color); font-weight: 900; margin-bottom: 20px;">تأكيد كود التفعيل</h2>
+            <p style="text-align: center; margin-bottom: 20px; font-weight: bold;">برجاء إدخال الكود المكون من 6 أرقام المرسل إليك</p>
+            <div class="input-group"><input type="text" id="accOtpInput" placeholder="- - - - - -" maxlength="6" style="text-align: center; font-size: 24px; letter-spacing: 10px; font-weight: bold;"></div>
+            <button type="button" id="accConfirmOtpBtn" class="submit-btn" style="background: #00a4ef;">تأكيد وتفعيل الحساب</button>
+        </div>
+       <div id="step-acc-success" class="form-card" style="max-width: 550px; margin: 40px auto; display: none; text-align: center;">
+            <i class="fa-solid fa-circle-check" style="font-size: 60px; color: #2ecc71; margin-bottom: 20px;"></i>
+            <h2 style="color: #27ae60; margin-bottom: 15px;">تم تفعيل الحساب الموحد بنجاح!</h2>
+            
+            <div class="mock-data-box" style="margin-top: 15px;">
+                <h4 id="successMockStudentName">اسم الطالب: </h4>
+                <p id="successMockInstituteName">المعهد: </p>
+            </div>
+
+            <div style="background: #f4f6f9; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <p style="margin-bottom: 10px; font-weight: bold;">الإيميل الموحد الخاص بك:</p>
+                <h3 id="finalUnifiedEmail" style="color: #0067b8; direction: ltr;"></h3><br>
+                <p style="margin-bottom: 10px; font-weight: bold;">كلمة المرور:</p>
+                <h4 id="finalUnifiedPassword" style="color: #e74c3c;"></h4>
+            </div>
+            
+            <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid #ffeeba; text-align: right; font-size: 14px; line-height: 1.6;">
+                <i class="fa-solid fa-circle-info"></i> <strong>تنبيه هام جداً:</strong> يرجى الاحتفاظ بالبريد الإلكتروني وكلمة المرور الموضحين أعلاه، حيث سيتم استخدامهما لتسجيل الدخول في بوابة الاستمارة لاستكمال بياناتك وطباعة الأوراق الرسمية بنجاح.
+            </div>
+
+            <button type="button" class="submit-btn" onclick="location.reload()" style="background: var(--primary-color); margin-top: 30px;">العودة للرئيسية</button>
+        </div>
+
+    </div>
+
+    <div id="printArea" class="print-only">
+        
+        <div class="print-page" id="page1">
+            <div class="official-header">
+                <div class="header-right">جمهورية مصر العربية<br>وزارة التعليم العالي<br>الإدارة العامة لشئون الطلاب ومتابعة الخريجين</div>
+                <div class="header-left-photo" id="photo-preview-1">مربع مخصص<br>لـ: الصورة</div>
+            </div>
+            <div class="exam-info-line">
+                <div>امتحان دبلوم : <span class="lbl-examYear"></span></div>
+                <div>دور : <span class="lbl-examSession"></span></div>
+                <div>رقم الجلوس: <span style="border: 1px solid #000; padding: 2px 15px; min-width: 80px; display: inline-block; text-align: center;" id="print-seat-number-1"></span></div>
+            </div>
+            <div class="numbered-list">
+                <div class="list-item"><span class="item-label">(١) المعهد الفني :</span><span class="item-dots lbl-instName"></span><span class="item-label">قسم / تخصص :</span><span class="item-dots lbl-stuDept"></span></div>
+                <div class="list-item" style="margin-top: 5px;"><span class="item-label">(٢) اسم الطالب ولقبه طبقًا لشهادة الميلاد :</span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة العربية :</span><span class="item-dots lbl-stuNameAr"></span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة الأجنبية :</span><span class="item-dots lbl-stuNameEn"></span></div>
+                <div class="list-item" style="margin-top: 5px;"><span class="item-label">(٣) اسم والد الطالب طبقًا لشهادة الميلاد :</span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة العربية :</span><span class="item-dots lbl-parentNameAr"></span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة الأجنبية :</span><span class="item-dots lbl-parentNameEn"></span></div>
+                <div class="list-item"><span class="item-label">(٤) جنسية الطالب :</span><span class="item-dots lbl-stuNationality"></span><span class="item-label">ديانته :</span><span class="item-dots lbl-stuReligion"></span><span class="item-label">النوع :</span><span class="item-dots lbl-stuGender"></span></div>
+                <div class="list-item"><span class="item-label">(٥) محل ميلاد الطالب : اسم القرية أو البندر :</span><span class="item-dots lbl-birthVillage"></span><span class="item-label">اسم المركز أو القسم :</span><span class="item-dots lbl-birthDistrict"></span><span class="item-label">اسم المحافظة :</span><span class="item-dots lbl-birthGov"></span></div>
+                <div class="list-item"><span class="item-label">(٦) تاريخ ميلاد الطالب طبقًا لشهادة الميلاد : يوم</span><span class="item-dots lbl-birthDay"></span><span class="item-label">شهر</span><span class="item-dots lbl-birthMonth"></span><span class="item-label">سنة</span><span class="item-dots lbl-birthYear"></span></div>
+                <div class="list-item"><span class="item-label">(٧) اللغة الأجنبية للطالب :</span><span class="item-dots lbl-stuLang"></span></div>
+                <div class="list-item"><span class="item-label">(٨) عدد سنوات دخول الطالب امتحان الشهادة :</span><span class="item-dots lbl-examAttempts"></span></div>
+                <div class="list-item"><span class="item-label">(٩) عنوان الطالب الخاص الذى يمكن مكاتبته عليه بسهولة :</span><span class="item-dots lbl-stuAddress"></span></div>
+                <div class="list-item"><span class="item-label">(١٠) توقيع الطالب باسمه الوارد بشهادة الميلاد :</span><span class="item-dots"></span></div>
+                <div class="list-item"><span class="item-label">(١١) تاريخ ورقم القسيمة الدالة على سداد الرسوم :</span><span class="item-dots lbl-feesReceipt"></span></div>
+                <div class="list-item"><span class="item-label">(١٢) تاريخ تحرير الاستمارة : سنة</span><span class="item-dots lbl-formCreationDate"></span></div>
+                <div class="list-item"><span class="item-label">(١٣) توقيع المراجع المسئول :</span><span class="item-dots"></span><span class="item-label">توقيع /</span><span class="item-dots"></span></div>
+            </div>
+            <div class="seal-container">
+                <div style="font-size: 13px; font-weight: bold; padding-top: 20px;">خاتم المعهد</div>
+                <div class="seal-circle">خاتم المعهد</div>
+            </div>
+            <div class="declaration-box" style="page-break-before: always; margin-top: 50px;">
+                <div style="text-align: center; font-weight: bold; margin-bottom: 5px;">[ إقرار يكتبه الطالب المتقدم من الخارج ]</div>
+                <p>نص الإقرار: "أقر بأنني غير مقيد بأي معهد هذا العام وإذا اتضح غير ذلك أكون خاضعاً لما تقرره الوزارة في شأني."</p>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold;">
+                    <div>توقيع الطالب بخط واضح/ .........................................</div>
+                    <div>مدير المعهد / .........................................</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold;">
+                    <div>توقيع المراجع المسئول/ </div>
+                    <div style="border: 1px dashed #000; width: 70px; height: 70px; border-radius: 50%; text-align: center; font-size: 10px; padding-top: 20px;">خاتم شعار الدولة</div>
+                </div>
+            </div>
+            <table class="grades-table">
+                <thead><tr><th>المجموع الكلي</th><th>النسبة المئوية</th><th>التقدير العام</th><th>رصد التقدير الفعلي</th></tr></thead>
+                <tbody><tr><td>بالأرقام: .................... <br><br> بالحروف: ....................</td><td>بالأرقام: .................... <br><br> بالحروف: ....................</td><td>بالأرقام: .................... <br><br> بالحروف: ....................</td><td><div class="evaluation-large-box"></div></td></tr></tbody>
+            </table>
+            <div class="footer-signatures">
+                <div>أملأه : ....................................</div>
+                <div>راجعه : ....................................</div>
+                <div>توقيع رئيس لجنة النظام والمراقبة : ....................................</div>
+            </div>
+            <div class="footer-signatures" style="margin-top: 10px;">
+                <div>أملأه : ....................................</div>
+                <div>أملى المراجعة : ....................................</div>
+                <div>........................................................................</div>
+            </div>
+        </div>
+
+        <div class="print-page" id="page2">
+            <div class="official-header">
+                <div class="header-right">جمهورية مصر العربية<br>وزارة التعليم العالي<br>الإدارة العامة لشئون الطلاب ومتابعة الخريجين</div>
+                <div class="header-left-photo" id="photo-preview-2">مربع مخصص<br>لـ: الصورة</div>
+            </div>
+            <div class="exam-info-line">
+                <div>امتحان دبلوم : <span class="lbl-examYear"></span></div>
+                <div>دور : <span class="lbl-examSession"></span></div>
+                <div>رقم الجلوس: <span style="border: 1px solid #000; padding: 2px 15px; min-width: 80px; display: inline-block; text-align: center;" id="print-seat-number-2"></span></div>
+            </div>
+            <div class="numbered-list">
+                <div class="list-item"><span class="item-label">(١) المعهد الفني :</span><span class="item-dots lbl-instName"></span><span class="item-label">قسم / تخصص :</span><span class="item-dots lbl-stuDept"></span></div>
+                <div class="list-item" style="margin-top: 5px;"><span class="item-label">(٢) اسم الطالب ولقبه طبقًا لشهادة الميلاد :</span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة العربية :</span><span class="item-dots lbl-stuNameAr"></span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة الأجنبية :</span><span class="item-dots lbl-stuNameEn"></span></div>
+                <div class="list-item" style="margin-top: 5px;"><span class="item-label">(٣) اسم والد الطالب طبقًا لشهادة الميلاد :</span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة العربية :</span><span class="item-dots lbl-parentNameAr"></span></div>
+                <div class="list-item" style="padding-right: 25px;"><span class="item-label">باللغة الأجنبية :</span><span class="item-dots lbl-parentNameEn"></span></div>
+                <div class="list-item"><span class="item-label">(٤) جنسية الطالب :</span><span class="item-dots lbl-stuNationality"></span><span class="item-label">ديانته :</span><span class="item-dots lbl-stuReligion"></span><span class="item-label">النوع :</span><span class="item-dots lbl-stuGender"></span></div>
+                <div class="list-item"><span class="item-label">(٥) محل ميلاد الطالب : اسم القرية أو البندر :</span><span class="item-dots lbl-birthVillage"></span><span class="item-label">اسم المركز أو القسم :</span><span class="item-dots lbl-birthDistrict"></span><span class="item-label">اسم المحافظة :</span><span class="item-dots lbl-birthGov"></span></div>
+                <div class="list-item"><span class="item-label">(٦) تاريخ ميلاد الطالب طبقًا لشهادة الميلاد : يوم</span><span class="item-dots lbl-birthDay"></span><span class="item-label">شهر</span><span class="item-dots lbl-birthMonth"></span><span class="item-label">سنة</span><span class="item-dots lbl-birthYear"></span></div>
+                <div class="list-item"><span class="item-label">(٧) اللغة الأجنبية للطالب :</span><span class="item-dots lbl-stuLang"></span></div>
+                <div class="list-item"><span class="item-label">(٨) عدد سنوات دخول الطالب امتحان الشهادة :</span><span class="item-dots lbl-examAttempts"></span></div>
+                <div class="list-item"><span class="item-label">(٩) عنوان الطالب الخاص الذى يمكن مكاتبته عليه بسهولة :</span><span class="item-dots lbl-stuAddress"></span></div>
+                <div class="list-item"><span class="item-label">(١٠) توقيع الطالب باسمه الوارد بشهادة الميلاد :</span><span class="item-dots"></span></div>
+                <div class="list-item"><span class="item-label">(١١) تاريخ ورقم القسيمة الدالة على سداد الرسوم :</span><span class="item-dots lbl-feesReceipt"></span></div>
+                <div class="list-item"><span class="item-label">(١٢) تاريخ تحرير الاستمارة : سنة</span><span class="item-dots lbl-formCreationDate"></span></div>
+                <div class="list-item"><span class="item-label">(١٣) توقيع المراجع المسئول :</span><span class="item-dots"></span></div>
+            </div>
+            <div class="seal-container">
+                <div style="font-size: 13px; font-weight: bold; padding-top: 20px;">خاتم المعهد</div>
+                <div class="seal-circle">خاتم المعهد</div>
+            </div>
+            <div class="declaration-box" style="page-break-before: always; margin-top: 50px;">
+                <div style="text-align: center; font-weight: bold; margin-bottom: 5px;">[ إقرار يكتبه الطالب المتقدم من الخارج ]</div>
+                <p>نص الإقرار: "أقر بأنني غير مقيد بأي معهد هذا العام وإذا اتضح غير ذلك أكون خاضعاً لما تقرره الوزارة في شأني."</p>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold;">
+                    <div>توقيع الطالب بخط واضح/ .........................................</div>
+                    <div>مدير المعهد / .........................................</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold;">
+                    <div>توقيع المراجع المسئول/ </div>
+                    <div style="border: 1px dashed #000; width: 70px; height: 70px; border-radius: 50%; text-align: center; font-size: 10px; padding-top: 20px;">خاتم شعار الدولة</div>
+                </div>
+            </div>
+            <table class="grades-table">
+                <thead><tr><th>المجموع الكلي</th><th>النسبة المئوية</th><th>التقدير العام</th><th>رصد التقدير الفعلي</th></tr></thead>
+                <tbody><tr><td>بالأرقام: .................... <br><br> بالحروف: ....................</td><td>بالأرقام: .................... <br><br> بالحروف: ....................</td><td>بالأرقام: .................... <br><br> بالحروف: ....................</td><td><div class="evaluation-large-box"></div></td></tr></tbody>
+            </table>
+            <div class="footer-signatures">
+                <div>أملأه : ....................................</div>
+                <div>راجعه : ....................................</div>
+                <div>توقيع رئيس لجنة النظام والمراقبة : ....................................</div>
+            </div>
+        </div>
+
+        <div class="print-page" id="page3">
+            <h2 class="main-title-p3">بيانات تملأ بمعرفة الطلاب المتقدمين لإمتحان الدبلوم</h2>
+            <div style="margin-top: 20px; font-size: 15px; font-weight: bold;">
+                <p style="margin-bottom: 8px;">١ - اسم الطالب / رباعي / <span class="lbl-stuNameAr" style="text-decoration: underline;"></span></p>
+                <p style="margin-bottom: 8px;">٢ - تاريخ الميلاد : <span id="lbl-p3-dob" style="text-decoration: underline;"></span></p>
+                <p style="margin-bottom: 8px;">٣ - تاريخ حصوله على الثانوية العامة : <span class="lbl-highSchoolDate" style="text-decoration: underline;"></span></p>
+            </div>
+            <div style="margin-top: 20px; font-weight: bold; background: #f2f2f2; padding: 5px; text-align: center; border: 1px solid #000;">[ حالة قيد الطالب بالسنوات الدراسية ]</div>
+            <div class="grid-two-columns">
+                <table class="column-table">
+                    <thead><tr><th style="background:#f2f2f2;">الصف الثالث</th></tr></thead>
+                    <tbody>
+                        <tr><td>١ - العام الدراسي : <span class="lbl-year3_1"></span></td></tr>
+                        <tr><td>٢ - العام الدراسي : ...................................</td></tr>
+                        <tr><td>٣ - العام الدراسي : ...................................</td></tr>
+                        <tr><td>٤ - العام الدراسي : ...................................</td></tr>
+                    </tbody>
+                </table>
+                <table class="column-table">
+                    <thead><tr><th style="background:#f2f2f2;">الصف الثاني (الدبلوم)</th></tr></thead>
+                    <tbody>
+                        <tr><td>١ - العام الدراسي : <span class="lbl-year2_1"></span></td></tr>
+                        <tr><td>٢ - العام الدراسي : ...................................</td></tr>
+                        <tr><td>٣ - العام الدراسي : ...................................</td></tr>
+                        <tr><td>٤ - العام الدراسي : ...................................</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 15px; font-weight: bold; font-size: 14px;">
+                آخر دور تقدم له الطالب: .........................................................................................<br><br>
+                رقم الجلوس في آخر امتحان: .........................................................................................
+            </div>
+            <div class="grid-two-columns" style="margin-top: 20px;">
+                <div style="flex:1;">
+                    <div style="text-align: center; font-weight: bold; font-size: 14px; border: 1px solid #000; border-bottom: none; background: #f2f2f2; padding: 4px;">مواد تخلف الصف الأول</div>
+                    <table class="column-table" style="width: 100%;" id="t1-subjects"></table>
+                </div>
+                <div style="flex:1;">
+                    <div style="text-align: center; font-weight: bold; font-size: 14px; border: 1px solid #000; border-bottom: none; background: #f2f2f2; padding: 4px;">مواد رسوب الصف الثاني (الدبلوم)</div>
+                    <table class="column-table" style="width: 100%;" id="t2-subjects"></table>
+                </div>
+            </div>
+            <div style="margin-top: 20px; font-weight: bold;">
+                <span>حالة الغياب: </span><span id="print-absence-status">............</span>
+                <span id="print-excuse-text-wrapper" style="display: none; color: #333;"> | العذر المذكور: <span id="print-excuse-text" style="text-decoration: underline;">............</span></span>
+            </div>
+            <div class="footer-signatures" style="margin-top: 50px;">
+                <div>توقيع الطالب/ ............................................</div>
+                <div>شئون الطلبة/ ............................................</div>
+                <div>يعتمد/ ____________________</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        // إعدادات الفايربيز الأساسية
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKcDaMyuZj4-ssBVmydjsyiJV_6tlZCPM",
+            authDomain: "matareya-institute.firebaseapp.com",
+            databaseURL: "https://matareya-institute-default-rtdb.firebaseio.com",
+            projectId: "matareya-institute",
+            storageBucket: "matareya-institute.firebasestorage.app",
+            messagingSenderId: "413475082085",
+            appId: "1:413475082085:web:71673ba92b969ddceedb8c"
+        };
+        // التحقق علشان منعملش استدعاء مرتين للفايربيز
+        if (!firebase.apps.length) { 
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        // ================= برمجة التحكم في الصفحات والأزرار والحساب الموحد =================
+        document.addEventListener('DOMContentLoaded', function() {
+            // حركة النصوص المتبادلة
+            const slide1 = document.getElementById('text-slide-1');
+            const slide2 = document.getElementById('text-slide-2');
+            let isSlide1Active = true;
+            setInterval(() => {
+                if(slide1 && slide2) {
+                    if (isSlide1Active) {
+                        slide1.classList.remove('active'); slide2.classList.add('active');
+                    } else {
+                        slide2.classList.remove('active'); slide1.classList.add('active');
+                    }
+                    isSlide1Active = !isSlide1Active;
+                }
+            }, 4000);
+
+            // توجيه الأزرار الرئيسية
+            const stepLanding = document.getElementById('step-landing');
+            const stepInitialAuth = document.getElementById('step-initial-auth');
+            const stepAccVerify = document.getElementById('step-acc-verify');
+
+            document.getElementById('goToFormFlow').addEventListener('click', function() {
+                stepLanding.style.display = 'none';
+                stepInitialAuth.style.display = 'block';
+            });
+
+            document.getElementById('goToAccountFlow').addEventListener('click', function() {
+                stepLanding.style.display = 'none';
+                stepAccVerify.style.display = 'block';
+            });
+
+            // مسار الحساب الموحد
+            const stepAccContact = document.getElementById('step-acc-contact');
+            const stepAccOtp = document.getElementById('step-acc-otp');
+            const stepAccSuccess = document.getElementById('step-acc-success');
+            let generatedOTP = "";
+
+            document.getElementById('accVerifyBtn').addEventListener('click', function() {
+                const nid = document.getElementById('accNationalId').value.trim();
+                const code = document.getElementById('accStudentCode').value.trim();
+                if (nid.length !== 14 || isNaN(nid)) { alert("خطأ: يرجى إدخال رقم قومي صحيح مكون من 14 رقم."); return; }
+                if (code === "") { alert("خطأ: يرجى إدخال كود الطالب."); return; }
+                document.getElementById('mockStudentName').innerText = "اسم الطالب: أحمد محمود مصطفى (بيانات تجريبية)";
+                document.getElementById('mockInstituteName').innerText = "المعهد: المعهد الفني الصناعي بالمطرية";
+                stepAccVerify.style.display = 'none';
+                stepAccContact.style.display = 'block';
+            });
+
+            // دالة واحدة هتشغل الزرارين (الموبايل والإيميل)
+            function handleSendCode(method) {
+                const phone = document.getElementById('accPhone').value.trim();
+                const email = document.getElementById('accEmail').value.trim();
+                const confirmEmail = document.getElementById('accConfirmEmail').value.trim();
+                const newPass = document.getElementById('accNewPassword').value;
+                const confirmPass = document.getElementById('accConfirmPassword').value;
+
+                // التحقق من الخانات
+                if (method === 'mobile' && phone.length < 11) { alert("يرجى إدخال رقم موبايل صحيح (11 رقم)."); return; }
+                if (method === 'email' && (email === "" || !email.includes('@'))) { alert("يرجى إدخال بريد إلكتروني صحيح."); return; }
+                
+                if (email !== confirmEmail) { alert("البريد الإلكتروني غير متطابق في الخانتين! يرجى التأكد."); return; }
+                if (newPass.length < 6) { alert("يرجى إدخال كلمة سر لا تقل عن 6 أحرف."); return; }
+                if (newPass !== confirmPass) { alert("كلمة المرور غير متطابقة في الخانتين! يرجى التأكد."); return; }
+
+                // توليد كود من 6 أرقام (من 100000 لـ 999999)
+                generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+                
+                // رسالة مخصصة حسب هو داس على أي زرار
+                let targetMsg = method === 'mobile' ? 'للموبايل الخاص بك' : 'للبريد الإلكتروني الخاص بك';
+                alert(`تمت محاكاة إرسال الرسالة بنجاح ${targetMsg}!\n\n(كود التفعيل للاختبار هو: ${generatedOTP})`);
+                
+                stepAccContact.style.display = 'none';
+                stepAccOtp.style.display = 'block';
+            }
+
+            // ربط الزرارين بالدالة
+            document.getElementById('accSendCodeEmailBtn').addEventListener('click', () => handleSendCode('email'));
+            document.getElementById('accSendCodeMobileBtn').addEventListener('click', () => handleSendCode('mobile'));
+
+            // برمجة زرار تأكيد الكود المكون من 6 أرقام
+            document.getElementById('accConfirmOtpBtn').addEventListener('click', function() {
+                const userOtp = document.getElementById('accOtpInput').value.trim();
+                if (userOtp === "") { alert("يرجى إدخال الكود."); return; }
+                if (userOtp !== generatedOTP) { alert("الكود الذي أدخلته غير صحيح! يرجى التأكد والمحاولة مرة أخرى."); return; }
+                
+                const studentCode = document.getElementById('accStudentCode').value.trim();
+                const newPass = document.getElementById('accNewPassword').value;
+                const unifiedEmail = studentCode + "@mat.mohesr.edu.eg";
+                
+                document.getElementById('finalUnifiedEmail').innerText = unifiedEmail;
+                document.getElementById('finalUnifiedPassword').innerText = newPass;
+                
+                // السطرين دول هما اللي بياخدوا البيانات الوهمية يعرضوها في صفحة النجاح زي ما طلبت
+                document.getElementById('successMockStudentName').innerText = document.getElementById('mockStudentName').innerText;
+                document.getElementById('successMockInstituteName').innerText = document.getElementById('mockInstituteName').innerText;
+
+                stepAccOtp.style.display = 'none';
+                stepAccSuccess.style.display = 'block';
+            });
+        });
+
+        // ================= برمجة شاشة الاستمارة ومايكروسوفت =================
+        const authNextBtn = document.getElementById('authNextBtn');
+        const authNationalId = document.getElementById('authNationalId');
+        const authStudentCode = document.getElementById('authStudentCode');
+
+        authNextBtn.addEventListener('click', function() {
+            const nid = authNationalId.value.trim();
+            const scode = authStudentCode.value.trim();
+            if (nid.length !== 14 || isNaN(nid)) { alert("خطأ: يرجى إدخال رقم قومي صحيح مكون من 14 رقم."); return; }
+            if (scode === "") { alert("خطأ: يرجى إدخال كود الطالب."); return; }
+            
+            const finalNationalId = document.getElementById('stuNationalId');
+            const finalStudentCode = document.getElementById('stuCode');
+            
+            if(finalNationalId && finalStudentCode) {
+                finalNationalId.value = nid; 
+                finalNationalId.setAttribute("readonly", "true");
+                finalNationalId.style.backgroundColor = "#e9ecef"; 
+                finalNationalId.style.cursor = "not-allowed";
+                
+                finalStudentCode.value = scode; 
+                finalStudentCode.setAttribute("readonly", "true");
+                finalStudentCode.style.backgroundColor = "#e9ecef"; 
+                finalStudentCode.style.cursor = "not-allowed";
+            }
+            
+            authNextBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+            setTimeout(() => {
+                document.getElementById('step-initial-auth').style.display = "none";
+                document.getElementById('step-ms').style.display = "block";
+            }, 1000);
+        });
+
+        const emailInput = document.getElementById('ms-email-input');
+        const passwordInput = document.getElementById('ms-password-input');
+
+        document.getElementById('ms-next-btn').addEventListener('click', function() {
+            if(emailInput.value.trim() === "" || !emailInput.value.includes('@')) {
+                alert("يرجى إدخال بريد إلكتروني أكاديمي موحد بشكل صحيح."); return;
+            }
+            document.getElementById('display-selected-email').innerText = emailInput.value;
+            document.getElementById('ms-email-stage').style.display = "none";
+            document.getElementById('ms-password-stage').style.display = "block";
+        });
+
+        document.getElementById('ms-login-btn').addEventListener('click', function() {
+            document.querySelector("meta[name=viewport]").setAttribute("content", "width=980");
+            if(passwordInput.value.trim().length < 4) { alert("يرجى إدخال كلمة المرور الصحيحة للبريد الموحد."); return; }
+            document.getElementById('step-ms').style.display = "none";
+            document.getElementById('step-form').style.display = "block";
+        });
+
+        // ================= برمجة حفظ الاستمارة والطباعة =================
+        const form = document.getElementById('studentRegistrationForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // السطر السحري اللي بيمنع تحديث الصفحة
+
+            const photoInput = document.getElementById('stuPhoto');
+            if(photoInput.files && photoInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgHtml = `<img src="${e.target.result}" alt="صورة الطالب">`;
+                    if(document.getElementById('photo-preview-1')) document.getElementById('photo-preview-1').innerHTML = imgHtml;
+                    if(document.getElementById('photo-preview-2')) document.getElementById('photo-preview-2').innerHTML = imgHtml;
+                }
+                reader.readAsDataURL(photoInput.files[0]);
+            }
+
+            const examYear = document.getElementById('examYear').value;
+            const examSession = document.getElementById('examSession').value;
+            const stuSeatNumber = document.getElementById('stuSeatNumber').value;
+            const stuNameAr = document.getElementById('stuNameAr').value;
+            const stuNameEn = document.getElementById('stuNameEn').value;
+            const parentNameAr = document.getElementById('parentNameAr').value;
+            const parentNameEn = document.getElementById('parentNameEn').value;
+            const stuNationality = document.getElementById('stuNationality').value;
+            const stuReligion = document.getElementById('stuReligion').value;
+            const stuGender = document.getElementById('stuGender').value;
+            const birthVillage = document.getElementById('birthVillage').value;
+            const birthDistrict = document.getElementById('birthDistrict').value;
+            const birthGov = document.getElementById('birthGov').value;
+            const birthDay = document.getElementById('birthDay').value;
+            const birthMonth = document.getElementById('birthMonth').value;
+            const birthYear = document.getElementById('birthYear').value;
+            const stuNationalId = document.getElementById('stuNationalId').value;
+            const stuAddress = document.getElementById('stuAddress').value;
+            const instName = document.getElementById('instName').value;
+            const stuDept = document.getElementById('stuDept').value;
+            const stuLang = document.getElementById('stuLang').value;
+            const examAttempts = document.getElementById('examAttempts').value;
+            const highSchoolDate = document.getElementById('highSchoolDate').value;
+            const feesReceipt = document.getElementById('feesReceipt').value;
+            const formCreationDate = document.getElementById('formCreationDate').value;
+            const year3_1 = document.getElementById('year3_1').value;
+            const year2_1 = document.getElementById('year2_1').value;
+            const failedSubj1 = document.getElementById('failedSubj1').value;
+            const failedSubj2 = document.getElementById('failedSubj2').value;
+
+            document.querySelectorAll('.lbl-examYear').forEach(el => el.innerText = examYear);
+            document.querySelectorAll('.lbl-examSession').forEach(el => el.innerText = examSession);
+            document.querySelectorAll('.lbl-stuNameAr').forEach(el => el.innerText = stuNameAr);
+            document.querySelectorAll('.lbl-stuNameEn').forEach(el => el.innerText = stuNameEn);
+            document.querySelectorAll('.lbl-parentNameAr').forEach(el => el.innerText = parentNameAr);
+            document.querySelectorAll('.lbl-parentNameEn').forEach(el => el.innerText = parentNameEn);
+            document.querySelectorAll('.lbl-stuNationality').forEach(el => el.innerText = stuNationality);
+            document.querySelectorAll('.lbl-stuReligion').forEach(el => el.innerText = stuReligion);
+            document.querySelectorAll('.lbl-stuGender').forEach(el => el.innerText = stuGender);
+            document.querySelectorAll('.lbl-birthVillage').forEach(el => el.innerText = birthVillage);
+            document.querySelectorAll('.lbl-birthDistrict').forEach(el => el.innerText = birthDistrict);
+            document.querySelectorAll('.lbl-birthGov').forEach(el => el.innerText = birthGov);
+            document.querySelectorAll('.lbl-birthDay').forEach(el => el.innerText = birthDay);
+            document.querySelectorAll('.lbl-birthMonth').forEach(el => el.innerText = birthMonth);
+            document.querySelectorAll('.lbl-birthYear').forEach(el => el.innerText = birthYear);
+            document.querySelectorAll('.lbl-instName').forEach(el => el.innerText = instName);
+            document.querySelectorAll('.lbl-stuDept').forEach(el => el.innerText = stuDept);
+            document.querySelectorAll('.lbl-stuLang').forEach(el => el.innerText = stuLang);
+            document.querySelectorAll('.lbl-examAttempts').forEach(el => el.innerText = examAttempts);
+            document.querySelectorAll('.lbl-stuAddress').forEach(el => el.innerText = stuAddress);
+            document.querySelectorAll('.lbl-feesReceipt').forEach(el => el.innerText = feesReceipt);
+            document.querySelectorAll('.lbl-formCreationDate').forEach(el => el.innerText = formCreationDate);
+            document.querySelectorAll('.lbl-highSchoolDate').forEach(el => el.innerText = highSchoolDate);
+            document.querySelectorAll('.lbl-year3_1').forEach(el => el.innerText = year3_1);
+            document.querySelectorAll('.lbl-year2_1').forEach(el => el.innerText = year2_1);
+
+            if(document.getElementById('lbl-p3-dob')) {
+                document.getElementById('lbl-p3-dob').innerText = `${birthDay} / ${birthMonth} / ${birthYear}`;
+            }
+
+            if(stuSeatNumber) {
+                if(document.getElementById('print-seat-number-1')) document.getElementById('print-seat-number-1').innerText = stuSeatNumber;
+                if(document.getElementById('print-seat-number-2')) document.getElementById('print-seat-number-2').innerText = stuSeatNumber;
+            }
+
+            const arrSubj1 = failedSubj1.split(',').map(s => s.trim());
+            let htmlT1 = '';
+            for(let i=0; i<5; i++) { htmlT1 += `<tr><td>${i+1} - ${arrSubj1[i] ? arrSubj1[i] : '...................................'}</td></tr>`; }
+            if(document.getElementById('t1-subjects')) document.getElementById('t1-subjects').innerHTML = htmlT1;
+
+            const arrSubj2 = failedSubj2.split(',').map(s => s.trim());
+            let htmlT2 = '';
+            for(let i=0; i<5; i++) {
+                const itemRight = arrSubj2[i] ? arrSubj2[i] : '...................';
+                const itemLeft = arrSubj2[i+5] ? arrSubj2[i+5] : '...................';
+                htmlT2 += `<tr><td>${i+1} - ${itemRight}</td><td>${i+6} - ${itemLeft}</td></tr>`;
+            }
+            if(document.getElementById('t2-subjects')) document.getElementById('t2-subjects').innerHTML = htmlT2;
+
+            const noExcuse = document.getElementById('noExcuseCheck');
+            const withExcuse = document.getElementById('withExcuseCheck');
+            const excuseValue = document.getElementById('studentExcuse').value;
+            const printAbsenceStatus = document.getElementById('print-absence-status');
+            const printExcuseTextWrapper = document.getElementById('print-excuse-text-wrapper');
+            const printExcuseText = document.getElementById('print-excuse-text');
+
+            if(printAbsenceStatus && printExcuseTextWrapper && printExcuseText) {
+                if (noExcuse && noExcuse.checked) {
+                    printAbsenceStatus.innerText = "بدون عذر";
+                    printExcuseTextWrapper.style.display = 'none';
+                } else if (withExcuse && withExcuse.checked) {
+                    printAbsenceStatus.innerText = "بعذر مقبول";
+                    printExcuseTextWrapper.style.display = 'inline';
+                    printExcuseText.innerText = excuseValue ? excuseValue : "لم يتم الكتابة";
+                } else {
+                    printAbsenceStatus.innerText = "............";
+                    printExcuseTextWrapper.style.display = 'none';
+                }
+            }
+
+            const submitBtn = document.getElementById('saveDataBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+            submitBtn.disabled = true;
+
+            firebase.database().ref('Governmental_Forms/' + stuNationalId).set({
+                ExamYear: examYear, ExamSession: examSession, SeatNumber: stuSeatNumber,
+                StudentNameAr: stuNameAr, StudentNameEn: stuNameEn, ParentNameAr: parentNameAr, ParentNameEn: parentNameEn,
+                Nationality: stuNationality, Religion: stuReligion, Gender: stuGender,
+                BirthVillage: birthVillage, BirthDistrict: birthDistrict, BirthGovernorate: birthGov,
+                BirthDate: `${birthDay}-${birthMonth}-${birthYear}`, NationalID: stuNationalId,
+                FullAddress: stuAddress, InstituteName: instName, Department: stuDept,
+                Language: stuLang, ExamAttempts: examAttempts, HighSchoolDate: highSchoolDate,
+                FeesReceipt: feesReceipt, FormCreationDate: formCreationDate,
+                FailedSubjectsFirstYear: failedSubj1, FailedSubjectsSecondYear: failedSubj2,
+                MicrosoftAccount: emailInput.value, Timestamp: new Date().toLocaleString('ar-EG')
+            }).then(() => {
+                form.style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+            }).catch((error) => {
+                alert("عفواً، حدث خطأ أثناء الحفظ بقاعدة البيانات: " + error.message);
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            });
+        });
+
+        document.getElementById('printFormBtn').addEventListener('click', function() {
+            document.querySelector("meta[name=viewport]").setAttribute("content", "width=device-width, initial-scale=1.0");
+            window.print();
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    if (scrollToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+});
+    </script>
+    <div class="universal-sticky-footer">
+        <p>جميع الحقوق محفوظة &copy; 2026 - الكلية التكنولوجية بالمطرية | تصميم وتطوير <span style="color: #4facfe;">Ahmed Yasser</span></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+   <meta name="viewport" content="width=960">
+    <title>الكلية التكنولوجية المطرية - الصفحة الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body class="loading-state">
+<div id="splashScreen" class="splash-container">
+        <div class="splash-content">
+    <div class="logo-pulse-wrapper">
+        <img src="الكلية التكنولوجية.jpg" alt="Logo" class="splash-logo">
+    </div>
+    
+    <div class="splash-text-curved">
+        <svg viewBox="0 0 500 150" width="100%" height="150">
+            <path id="curve" d="M 50,120 Q 250,20 450,120" fill="transparent" />
+            <text width="500" text-anchor="middle" fill="#4facfe" style="font-size: 30px; font-weight: 900; font-family: 'Cairo', sans-serif; text-shadow: 0 0 10px #4facfe;">
+                <textPath href="#curve" startOffset="50%">
+                    الكلية التكنولوجية بالمطرية
+                </textPath>
+            </text>
+        </svg>
+    </div>
+</div>
+    </div>
+
+    <div id="landingPage" class="landing-container" style="display: none;">
+        <div class="landing-overlay"></div>
+        <div class="landing-content">
+            <h1 class="landing-welcome" data-i18n="welcome_text">مرحباً بك في بوابتنا التكنولوجية</h1>
+
+<div class="landing-features">
+    <h3 data-i18n="portal_services">خدمات البوابة الإلكترونية:</h3>
+    <ul>
+        <li><i class="fa-solid fa-bolt"></i> <span data-i18n="feature_1">نظام إلكتروني متكامل لدفع المصاريف واستخراج كود فوري</span></li>
+        <li><i class="fa-solid fa-file-signature"></i> <span data-i18n="feature_2">استخراج استمارات التسجيل وإثبات القيد الفوري بـ QR Code</span></li>
+        <li><i class="fa-solid fa-robot"></i> <span data-i18n="feature_3">مساعد ذكي (AI) مدمج للرد على كافة استفسارات الطلاب</span></li>
+        <li><i class="fa-solid fa-table-list"></i> <span data-i18n="feature_4">تصفح ديناميكي لجميع المعاهد، الشعب، والجداول الدراسية</span></li>
+    </ul>
+</div>
+
+<div class="landing-buttons">
+    <a href="#" class="colorful-btn green-btn" style="height: auto; padding: 15px;">
+        <i class="fa-solid fa-square-poll-vertical"></i><span data-i18n="btn_result">الذهاب لموقع النتيجة</span>
+    </a>
+    <button id="enterMainSiteBtn" class="colorful-btn blue-btn" style="height: auto; padding: 15px;">
+        <i class="fa-solid fa-door-open"></i><span data-i18n="btn_enter">الدخول للموقع الرئيسي</span>
+    </button>
+    <button id="openVideoBtn" class="colorful-btn red-btn" style="height: auto; padding: 15px;">
+        <i class="fa-solid fa-circle-play"></i><span data-i18n="btn_video">كيفية استعمال الموقع</span>
+    </button>
+</div>
+        </div>
+    </div>
+
+    <div id="videoModal" class="video-modal" style="display: none;">
+        <div class="video-modal-content">
+            <span id="closeVideoBtn" class="close-video">&times;</span>
+            <iframe id="tutorialVideo" width="100%" height="400" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div id="mainSiteWrapper" style="display: none;">
+    <!-- القائمة الجانبية المخفية -->
+    <!-- طبقة التظليل عند فتح القائمة -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidhedar sidebar-collapsed">
+    <header class="sidebar-header">
+        <div class="logo-container">
+            <a href="#" class="header-logo"><img src="images.jpg" alt="logo"></a>
+            <span class="logo-text" data-i18n="college_title">الكلية التكنولوجية بالمطرية</span>
+        </div>
+        <button class="sidebar-toggler">
+            <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+    </header>
+
+    <nav class="sidebar-nav">
+        <ul class="nav-list primary-nav">
+            <li class="nav-item">
+    <a href="#" class="nav-link" id="sidebarHomeBtn">
+        <span class="material-symbols-outlined">home</span>
+        <span class="nav-label" data-i18n="home">الصفحة الرئيسية</span>
+    </a>
+</li>
+
+            <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                    <span class="material-symbols-outlined">school</span>
+                    <span class="nav-label" data-i18n="institutes">معاهد الكلية</span>
+                    <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                   <li class="nav-item"><a href="#" class="nav-link" id="sidebarMatInd" data-i18n="inst_mat_ind">المعهد الفني الصناعي بالمطرية</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_com">المعهد الفني التجاري بالمطرية</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_shub_ind">المعهد الفني الصناعي بشبرا</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_shub_com">المعهد الفني التجاري بشبرا</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_tourism">المعهد الفني للسياحة والفنادق بالمطرية</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_irrigation">المعهد الفني للرى والصرف والمساحة بالمطرية</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                    <span class="material-symbols-outlined">groups</span>
+                    <span class="nav-label" data-i18n="student_affairs">شؤون الطلبة</span>
+                    <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+    <i class="fa-solid fa-circle-info" style="font-size: 18px; margin-left: 10px;"></i>
+    <span class="nav-label" data-i18n="affairs_info">معلومات الشؤون</span>
+</a>
+                    </li>
+                    <li class="nav-item dropdown-container">
+                        <a href="#" class="nav-link dropdown-toggle">
+                            <span class="material-symbols-outlined">online_prediction</span>
+                            <span class="nav-label" data-i18n="e_services">الخدمات الإلكترونية</span>
+                            <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            
+<li class="nav-item">
+    <a href="#" class="nav-link" id="payFeesBtn">
+        <i class="fa-solid fa-money-check-dollar" style="font-size: 18px; margin-left: 10px;"></i>
+        <span class="nav-label" data-i18n="pay_fees">دفع مصاريف المعهد</span>
+    </a>
+</li>
+<li class="nav-item">
+    <a href="#" class="nav-link" id="openFormBtn">
+        <i class="fa-solid fa-file-lines"></i>
+        <span class="nav-label" data-i18n="get_form">استخراج الاستمارة</span>
+    </a>
+</li>
+<li class="nav-item">
+    <a href="#" class="nav-link" id="enrollmentCertBtn">
+        <i class="fa-solid fa-id-badge" style="font-size: 18px; margin-left: 10px;"></i>
+        <span class="nav-label" data-i18n="enrollment_cert">إثبات قيد</span>
+    </a>
+</li>
+
+                            
+                            <li class="nav-item">
+    <a href="#" class="nav-link" id="instituteCardBtn">
+        <i class="fa-solid fa-id-card" style="font-size: 18px; margin-left: 10px;"></i>
+        <span class="nav-label" data-i18n="institute_card">كارنيه المعهد</span>
+    </a>
+</li>
+                            <li class="nav-item">
+    <a href="#" class="nav-link" id="materialsCdSidebarBtn">
+        <i class="fa-solid fa-compact-disc" style="font-size: 18px; margin-left: 10px;"></i>
+        <span class="nav-label" data-i18n="materials_cd">اسطوانة المواد</span>
+    </a>
+</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="sidebarNewsBtn">
+                    <span class="material-symbols-outlined">newspaper</span>
+                    <span class="nav-label" data-i18n="news">الأخبار والفعاليات</span>
+                </a>
+            </li>
+
+            <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                    <span class="material-symbols-outlined">distance</span>
+                    <span class="nav-label" data-i18n="maps">مواقع المعاهد</span>
+                    <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li class="nav-item"><a href="https://maps.app.goo.gl/UVgEQQjtbKt14kMLA" target="_blank" class="nav-link" data-i18n="inst_mat_ind">المعهد الفني الصناعي بالمطرية</a></li>
+                    <li class="nav-item"><a href="https://maps.app.goo.gl/ADJP4A2bzwYeVHNM6" target="_blank" class="nav-link" data-i18n="inst_mat_com">المعهد الفني التجاري بالمطرية</a></li>
+                    <li class="nav-item"><a href="https://maps.app.goo.gl/HAHxfqrhhUVUEcHe7" target="_blank" class="nav-link" data-i18n="inst_shub_ind">المعهد الفني الصناعي بشبرا</a></li>
+                    <li class="nav-item"><a href="https://maps.app.goo.gl/HAHxfqrhhUVUEcHe7" target="_blank" class="nav-link" data-i18n="inst_shub_com">المعهد الفني التجاري بشبرا</a></li>
+                    <li class="nav-item"><a href="https://maps.app.goo.gl/EiCGzdetVcUP8oPDA" target="_blank" class="nav-link" data-i18n="inst_mat_tourism">المعهد الفني للسياحة والفنادق بالمطرية</a></li>
+                    <li class="nav-item"><a href="https://maps.app.goo.gl/mJGVH1yJXxJyYTRi7" target="_blank" class="nav-link" data-i18n="inst_mat_irrigation">المعهد الفني للري والصرف والمساحة بالمطرية</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                    <span class="material-symbols-outlined">info</span>
+                    <span class="nav-label" data-i18n="about_all">حول الموقع والمعاهد</span>
+                    <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li class="nav-item dropdown-container">
+                        <a href="#" class="nav-link dropdown-toggle">
+                            <span class="material-symbols-outlined">corporate_fare</span>
+                            <span class="nav-label" data-i18n="about_institutes">حول المعاهد</span>
+                            <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_ind">المعهد الفني الصناعي بالمطرية</a></li>
+                            <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_com">المعهد الفني التجاري بالمطرية</a></li>
+                            <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_shub_ind">المعهد الفني الصناعي بشبرا</a></li>
+                            <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_shub_com">المعهد الفني التجاري بشبرا</a></li>
+                            <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_tourism">المعهد الفني للسياحة والفنادق بالمطرية</a></li>
+                            <li class="nav-item"><a href="#" class="nav-link" data-i18n="inst_mat_irrigation">المعهد الفني للري والصرف والمساحة بالمطرية</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                       <a href="#" class="nav-link">
+    <i class="fa-solid fa-sitemap" style="font-size: 18px; margin-left: 10px;"></i>
+    <span class="nav-label" data-i18n="about_site">حول الموقع</span>
+</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+        <ul class="nav-list secindary-nav">
+            <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                    <span class="material-symbols-outlined">contact_support</span>
+                    <span class="nav-label" data-i18n="contact_us">تواصل معنا</span>
+                    <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="facebook">فيس بوك</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="whatsapp">واتس اب</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-i18n="email">البريد الإلكتروني</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-container">
+                <a href="#" class="nav-link dropdown-toggle">
+                    <span class="material-symbols-outlined">language</span>
+                    <span class="nav-label" data-i18n="site_lang">لغة الموقع</span>
+                    <span class="dropdown-icon material-symbols-outlined">keyboard_arrow_down</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li class="nav-item"><a href="#" class="nav-link lang-selector" data-lang="ar">العربية</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link lang-selector" data-lang="en">English</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link lang-selector" data-lang="de">Deutsch</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="theme-toggle-btn">
+                    <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+                    <span class="nav-label" id="theme-text" data-i18n="dark_mode">الوضع الليلي</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>
+
+    <!-- طبقة التظليل عند فتح القائمة -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="fixed-top-bar">
+        <div class="breadcrumb-container" id="breadcrumbContainer"></div>
+        <div class="search-wrapper">
+            <input type="text" id="siteSearchInput" autocomplete="off" placeholder="ابحث عن شعبة، مادة، أو نتيجة طالـب...">
+            <button id="siteSearchBtn" class="search-action-btn">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            <div id="searchSuggestions" class="search-suggestions-box"></div>
+        </div>
+    </div>
+    <div class="page-layout">
+        <main class="main-content">
+            
+            <section class="hero-section" id="heroBg">
+                <div class="top-nav">
+    <a href="#" class="top-link cascade-item"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span data-i18n="login_btn">تسجيل الدخول</span></a>
+</div>
+
+                <div class="hero-title-area">
+                    <div class="full-ring-gradient" id="animatedRing"></div>
+                    <div class="text-wrapper" id="animatedText">
+                        <h1 class="main-title">الكلية التكنولوجية المطرية</h1>
+                        <h3 class="sub-title">AL-MATARIA INDUSTRIAL TECHNICAL INSTITUTE</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="six-buttons-section cascade-item">
+                <div class="colorful-btn blue-btn" id="mainMatIndBtn">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>المعهد الفني<br>الصناعي بالمطرية</span>
+                </div>
+                <div class="colorful-btn orange-btn">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>المعهد الفني التجاري<br>بالمطرية</span>
+                </div>
+                <div class="colorful-btn green-btn">
+                    <i class="fa-solid fa-wrench"></i>
+                    <span>المعهد الفني<br>الصناعي بشبرا</span>
+                </div>
+                <div class="colorful-btn purple-btn">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    <span>المعهد الفني التجاري<br>بشبرا</span>
+                </div>
+                <div class="colorful-btn yellow-btn">
+                    <i class="fa-solid fa-tree"></i>
+                    <span>المعهد الفني للسياحة<br>والفنادق بالمطرية</span>
+                </div>
+                <div class="colorful-btn red-btn">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>المعهد الفني للرى<br>والصرف والمساحة<br>بالمطرية</span>
+                </div>
+            </section>
+
+            <section class="news-section cascade-item">
+                <div class="news-header">
+                    <h2 data-i18n="news_header">أحدث الأخبار والإعلانات</h2>
+                    <div class="pagination">
+                        <span id="prevPageBtn" class="nav-arrow">&lt;</span> 
+                        <span id="pageNumberDisplay">1</span> 
+                        <span id="nextPageBtn" class="nav-arrow">&gt;</span>
+                    </div>
+                </div>
+
+                <!-- حاوية الأخبار -->
+                <div class="news-grid" id="newsContainer">
+                    
+                    <div class="news-card news-item">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ورشة عمل للسياحة والفنادق">
+                        <div class="news-info">
+                            <h4>ورشة عمل تدريبية للسياحة<br>والفنادق بالمطرية</h4>
+                            <p class="news-tag">ورشة المشمول</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card news-item">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ورشة عمل هندسية">
+                        <div class="news-info">
+                            <h4>ورشة عمل تدريبية<br>بالمعهد الصناعي بشبرا</h4>
+                            <p class="news-tag">ورشة عمل</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card news-item">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="المعهد التجاري">
+                        <div class="news-info">
+                            <h4>المعهد الفني التجاري<br>بشبرا</h4>
+                            <p class="news-tag">تدريب تكنولوجي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card news-item">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="المعهد الصناعي">
+                        <div class="news-info">
+                            <h4>المعهد الفني التكنولوجي<br>الصناعي بالمطرية</h4>
+                            <p class="news-tag">أخبار الأقسام</p>
+                        </div>
+                    </div>
+
+                    <div class="news-card news-item" style="display: none;">
+                        <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="مشاريع تخرج تشغيل معادن">
+                        <div class="news-info">
+                            <h4>مشاريع التخرج 2026<br>قسم الصناعات</h4>
+                            <p class="news-tag">إعلان أكاديمي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card news-item" style="display: none;">
+                        <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تصميم ميكانيكي">
+                        <div class="news-info">
+                            <h4>مسابقة التصميم الميكانيكي<br>باستخدام SolidWorks</h4>
+                            <p class="news-tag">فعالية طلابية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card news-item" style="display: none;">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ملتقى توظيف">
+                        <div class="news-info">
+                            <h4>ندوة توظيف الشركات<br>وتأهيل الخريجين لسوق العمل</h4>
+                            <p class="news-tag">ملتقى توظيف</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card news-item" style="display: none;">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="سيرفرات البوابة">
+                        <div class="news-info">
+                            <h4>تطوير البوابة الإلكترونية<br>للنتائج وتحديث السيرفرات</h4>
+                            <p class="news-tag">أخبار تقنية</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+<section class="ai-chat-section cascade-item">
+    <div class="ai-chat-container">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title-wrapper">
+                <div class="ai-status-indicator"></div>
+                <h3>المساعد الذكي الرسمي للكلية</h3>
+            </div>
+            <span class="material-symbols-outlined">smart_toy</span>
+        </div>
+
+        <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="message-bubble bot-message">
+                مرحباً بك في الكلية التكنولوجية بالمطرية! أنا مساعدك الذكي المخصص لمساعدتك في تصفح الموقع واستخدام الخدمات الإلكترونية. كيف يمكنني مساعدتك اليوم؟
+            </div>
+        </div>
+
+        <div class="ai-quick-questions">
+            <button class="quick-question-btn" onclick="sendQuickQuestion('كيف يمكنني إثبات القيد إلكترونياً؟')">كيفية إثبات القيد؟</button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('ما هي طريقة دفع مصاريف المعهد؟')">دفع المصاريف</button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('كيف أقوم باستخراج الاستمارة الإلكترونية؟')">استخراج الاستمارة</button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('ما هي المعاهد التابعة للكلية التكنولوجية؟')">معاهد الكلية</button>
+        </div>
+
+        <div class="ai-chat-input-area">
+            <input type="text" id="aiUserInput" placeholder="اكتب سؤالك هنا حول خدمات الكلية والموقع..." onkeypress="handleAiKeyPress(event)">
+            <button id="aiSendBtn" class="ai-send-button">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</section>
+<section class="counters-section cascade-item" id="countersSection">
+                <div class="counter-box">
+                    <i class="fa-solid fa-users"></i>
+                    <div class="counter-number" data-target="15420">0</div>
+                    <div class="counter-text">إجمالي الطلاب بالكلية</div>
+                </div>
+                <div class="counter-box">
+                    <i class="fa-solid fa-person"></i>
+                    <div class="counter-number" data-target="9850">0</div>
+                    <div class="counter-text">عدد البنين</div>
+                </div>
+                <div class="counter-box">
+                    <i class="fa-solid fa-person-dress"></i>
+                    <div class="counter-number" data-target="5570">0</div>
+                    <div class="counter-text">عدد البنات</div>
+                </div>
+            </section>
+            <footer class="main-footer cascade-item">
+                <div class="footer-columns">
+                    <div class="footer-col">
+                        <h4>شؤون الطلاب</h4>
+                        <ul>
+                            <li><a href="#">شؤون الطلاب</a></li>
+                            <li><a href="#">الأخبار والفعاليات</a></li>
+                            <li><a href="#">الخدمات الإلكترونية</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact Us</h4>
+                        <ul>
+                            <li><a href="#">من نحن</a></li>
+                            <li><a href="#">عن الكلية</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#">Government</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Location Map</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>الصفحة الرسمية للكلية التكنولوجية المطرية</p>
+                    <div class="social-icons">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                </div>
+            </footer>
+            
+        </main>
+    </div>
+    
+
+        <div id="actualFormStep" class="form-container typing-container" style="display: none;">
+            <form id="studentRegistrationForm">
+                
+                <h3 style="color: #00f2fe; margin-bottom: 20px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">البيانات الأساسية</h3>
+                
+                <div class="input-group">
+                    <label>اسم الطالب (كما بشهادة الميلاد)</label>
+                    <input type="text" id="stuName" required placeholder="الاسم رباعي أو خماسي">
+                </div>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>الرقم القومي (14 رقم)</label>
+                        <input type="text" id="stuNationalId" required maxlength="14">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>كود الطالب</label>
+                        <input type="number" id="stuCode" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>الصورة الشخصية (خلفية بيضاء 4×6)</label>
+                    <input type="file" id="stuPhoto" accept="image/*" style="background: rgba(255,255,255,0.1); padding: 10px;">
+                </div>
+
+                <h3 style="color: #00f2fe; margin-bottom: 20px; margin-top: 30px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">بيانات التواصل والعنوان</h3>
+                
+                <div class="input-group">
+                    <label>العنوان بالتفصيل</label>
+                    <input type="text" id="stuAddress" required placeholder="المحافظة - القسم/المركز - الشارع">
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>هاتف محمول الطالب</label>
+                        <input type="text" id="stuPhone" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>هاتف ولي الأمر</label>
+                        <input type="text" id="parentPhone" required>
+                    </div>
+                </div>
+
+                <h3 style="color: #00f2fe; margin-bottom: 20px; margin-top: 30px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">بيانات القيد الدراسي</h3>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>الشعبة / التخصص</label>
+                        <select id="stuDept" required>
+                            <option value="" disabled selected>اختر الشعبة...</option>
+                            <option value="تشغيل وتشكيل المعادن">تشغيل وتشكيل المعادن</option>
+                            <option value="سيارات">سيارات</option>
+                            <option value="شبكات وآلات كهربية">شبكات وآلات كهربية</option>
+                            <option value="تكنولوجيا معلومات">تكنولوجيا معلومات</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>اللغة الأجنبية الأولى</label>
+                        <select id="stuLang" required>
+                            <option value="الإنجليزية">الإنجليزية</option>
+                            <option value="الفرنسية">الفرنسية</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="saveDataBtn" class="colorful-btn green-btn" style="width: 100%; height: 60px; margin-top: 20px;">
+                    <i class="fa-solid fa-save" style="font-size: 20px; margin-bottom: 0;"></i>
+                    <span style="font-size: 16px;">حفظ واعتماد البيانات</span>
+                </button>
+
+                <button type="button" id="printFormBtn" class="colorful-btn" style="width: 100%; height: 60px; margin-top: 15px; display: none; background: #3498db; border-color: #3498db;">
+                    <i class="fa-solid fa-print" style="font-size: 20px; margin-bottom: 0;"></i>
+                    <span style="font-size: 16px;">طباعة الاستمارة (3 ورقات)</span>
+                </button>
+            </form>
+            
+            <div id="successMessage" class="hidden-block" style="text-align: center; color: #2ecc71; margin-top: 20px;">
+                <i class="fa-solid fa-circle-check" style="font-size: 40px; margin-bottom: 10px;"></i>
+                <p style="font-weight: bold; font-size: 18px;">تم حفظ بياناتك بنجاح! يرجى طباعة الاستمارة الآن.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="printArea" class="print-only">
+    
+    <div class="print-page">
+        <div id="p1-name" class="print-text" style="top: 25%; right: 15%;"></div>
+        <div id="p1-code" class="print-text" style="top: 28%; right: 15%;"></div>
+        <div id="p1-nationalId" class="print-text" style="top: 31%; right: 15%;"></div>
+        <div id="p1-address" class="print-text" style="top: 34%; right: 15%;"></div>
+        <div id="p1-phone" class="print-text" style="top: 37%; right: 15%;"></div>
+        <div id="p1-dept" class="print-text" style="top: 40%; right: 15%;"></div>
+    </div>
+
+    <div class="print-page">
+        <div id="p2-name" class="print-text" style="top: 15%; right: 25%;"></div>
+        <div id="p2-nationalId" class="print-text" style="top: 20%; right: 25%;"></div>
+        <div id="p2-dept" class="print-text" style="top: 25%; right: 25%;"></div>
+    </div>
+
+    <div class="print-page">
+        <div id="p3-name" class="print-text" style="top: 22%; right: 35%;"></div>
+    </div>
+
+</div>
+                
+        <div id="paymentSpecialPage" class="special-page-container">
+    <div class="special-page-content" style="max-width: 900px; margin: 100px auto 0;">
+        
+        <h2 class="magic-title" id="paymentMainTitle" style="text-align: center; border-right: none;">يرجى اختيار المعهد لدفع المصاريف</h2>
+
+        <div class="six-buttons-section" id="paymentInstitutesGrid" style="margin-top: 40px; flex-wrap: wrap; transition: all 0.5s;">
+            <div class="colorful-btn blue-btn pay-inst-btn" data-name="المعهد الفني الصناعي بالمطرية">
+                <i class="fa-solid fa-gear"></i><span>المعهد الفني<br>الصناعي بالمطرية</span>
+            </div>
+            <div class="colorful-btn orange-btn pay-inst-btn" data-name="المعهد الفني التجاري بالمطرية">
+                <i class="fa-solid fa-calculator"></i><span>المعهد الفني التجاري<br>بالمطرية</span>
+            </div>
+            <div class="colorful-btn green-btn pay-inst-btn" data-name="المعهد الفني الصناعي بشبرا">
+                <i class="fa-solid fa-wrench"></i><span>المعهد الفني<br>الصناعي بشبرا</span>
+            </div>
+            <div class="colorful-btn purple-btn pay-inst-btn" data-name="المعهد الفني التجاري بشبرا">
+                <i class="fa-solid fa-money-bill-wave"></i><span>المعهد الفني التجاري<br>بشبرا</span>
+            </div>
+            <div class="colorful-btn yellow-btn pay-inst-btn" data-name="المعهد الفني للسياحة والفنادق بالمطرية">
+                <i class="fa-solid fa-tree"></i><span>المعهد الفني للسياحة<br>والفنادق بالمطرية</span>
+            </div>
+            <div class="colorful-btn red-btn pay-inst-btn" data-name="المعهد الفني للرى والصرف والمساحة بالمطرية">
+                <i class="fa-solid fa-map-location-dot"></i><span>المعهد الفني للرى<br>والصرف والمساحة<br>بالمطرية</span>
+            </div>
+        </div>
+
+        <div class="section-block hidden-block" id="paymentYearSection" style="margin-top: 60px; text-align: center;">
+            <h2 class="magic-title" style="border-right: none; font-size: 24px; color:#4facfe;">برجاء تحديد الفرقة الدراسية</h2>
+            <div class="water-buttons-row" style="justify-content: center; margin-top: 20px;">
+                <button class="water-btn pay-year-btn" data-val="1">الفرقة الأولى</button>
+                <button class="water-btn pay-year-btn" data-val="2">الفرقة الثانية</button>
+            </div>
+        </div>
+
+        <div class="form-container typing-container hidden-block" id="paymentFormSection" style="margin: 40px auto; max-width: 650px; text-align: center;">
+    
+    <h3 style="color: #00f2fe; margin-bottom: 25px; border-bottom: 1px dashed #00f2fe; padding-bottom: 15px;">لدفع المصاريف يرجى كتابة البيانات الآتية</h3>
+    
+    <form id="paymentStudentForm">
+        
+        <div class="input-group" style="max-width: 350px; margin: 0 auto 15px auto;">
+            <label style="text-align: center; margin-bottom: 8px;">الرقم القومي (14 رقم)</label>
+            <input type="text" id="payStuNID" required maxlength="14" placeholder="أدخل الرقم القومي كاملاً" style="text-align: center; font-weight: bold;">
+        </div>
+        
+        <div class="input-group" style="max-width: 350px; margin: 0 auto 25px auto;">
+            <label style="text-align: center; margin-bottom: 8px;">الاسم الرباعي</label>
+            <input type="text" id="payStuName" required placeholder="أدخل اسمك الرباعي" style="text-align: center; font-weight: bold;">
+        </div>
+        
+        <button type="submit" class="submit-btn" style="background: #27ae60; height: 60px; max-width: 350px; margin: 0 auto; display: flex; justify-content: center; align-items: center;">
+            التحقق من البيانات واستخراج الكود <i class="fa-solid fa-qrcode" style="margin-right: 8px;"></i>
+        </button>
+        
+    </form>
+
+    <div id="fawryResultBox" style="display: none; margin-top: 30px; text-align: center; background: #f1c40f; color: #000; padding: 25px; border-radius: 15px; border: 3px dashed #333; box-shadow: 0 10px 20px rgba(0,0,0,0.3); max-width: 400px; margin-left: auto; margin-right: auto;">
+        <img src="Fawry-Logo.jpg" alt="Fawry" style="height: 60px; margin-bottom: 15px; background: #fff; padding: 3px 7px; border-radius: 8px;">
+        <h4 style="font-weight: 900; font-size: 20px; margin-bottom: 10px;">كود الدفع المرجعي (FawryPay)</h4>
+        <div style="font-size: 45px; font-weight: 900; letter-spacing: 8px; margin: 15px 0; font-family: monospace; color: #d35400;">748392015</div>
+        <p style="font-size: 15px; font-weight: 900;">برجاء التوجه لأقرب ماكينة فوري ودفع المصاريف باستخدام هذا الكود خلال 48 ساعة.</p>
+    </div>
+    
+</div>
+    </div>
+</div>      
+        
+       <div id="instituteSpecialPage" class="special-page-container">
+    
+    <div id="movedButton" class="colorful-btn blue-btn moved-state">
+        
+        <i class="fa-solid fa-gear"></i>
+        <span>المعهد الفني<br>الصناعي بالمطرية</span>
+    </div>
+<div id="instituteCounters" class="institute-counters-container moved-state">
+        <h4 class="counters-main-title">إحصائيات الطلاب</h4>
+        <div class="counters-row-wrapper">
+            <div class="mini-counter">
+                <i class="fa-solid fa-users"></i>
+                <div class="counter-number-mini" id="miniTotal">0</div>
+                <div class="counter-text-mini">إجمالي الطلاب</div>
+            </div>
+            <div class="mini-counter">
+                <i class="fa-solid fa-person"></i>
+                <div class="counter-number-mini" id="miniBoys">0</div>
+                <div class="counter-text-mini">عدد البنين</div>
+            </div>
+            <div class="mini-counter">
+                <i class="fa-solid fa-person-dress"></i>
+                <div class="counter-number-mini" id="miniGirls">0</div>
+                <div class="counter-text-mini">عدد البنات</div>
+            </div>
+        </div>
+    </div>
+        <div class="special-page-content" id="specialContent">
+            
+            <div class="section-block">
+                <h2 class="magic-title">نبذة عن المعهد</h2>
+                <div class="typing-container" id="typingBox">
+                    <p class="scroll-typing-text" id="aboutText">
+                        يعتبر المعهد الفني الصناعي بالمطرية من أعرق المعاهد التكنولوجية في مصر. يهدف المعهد إلى تخريج كوادر فنية مدربة على أحدث التقنيات لمواكبة متطلبات سوق العمل المحلي والدولي. يضم المعهد نخبة من أفضل الأساتذة والمهندسين، ويوفر بيئة تعليمية تفاعلية تعتمد على التطبيق العملي بجانب الدراسة الأكاديمية، مما يجعله الخيار الأول للطلاب الطامحين في التميز الهندسي والصناعي لبناء مستقبل مشرق للوطن.                        
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-block fade-in-section" id="yearsSection">
+                <h2 class="magic-title">الفرقة</h2>
+                <div class="water-buttons-row">
+                    <button class="water-btn" data-type="year" data-val="1">الفرقة الأولى</button>
+                    <button class="water-btn" data-type="year" data-val="2">الفرقة الثانية</button>
+                </div>
+            </div>
+
+            <div class="section-block hidden-block" id="termsSection">
+                <h2 class="magic-title">الترم</h2>
+                <div class="water-buttons-row">
+                    <button class="water-btn" data-type="term" data-val="1">الترم الأول</button>
+                    <button class="water-btn" data-type="term" data-val="2">الترم الثاني</button>
+                </div>
+            </div>
+
+            <div class="section-block hidden-block" id="deptsSection">
+                <h2 class="magic-title">الشعبة</h2>
+                <div class="depts-grid" id="deptsGrid">
+                    </div>
+                    <div class="section-block hidden-block" id="subjectsSection">
+                <div class="glowing-dept-title" id="subjectsTitle">شعبة تشغيل وتشكيل</div>
+                
+                <div class="subjects-table-container">
+                    <table class="subjects-table">
+                        <thead>
+                            <tr>
+                                <th>المواد الدراسية</th>
+                                <th>الدرجة</th>
+                                <th>المهندسين (الهيئة التدريسية)</th>
+                                <th>CV المهندس</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subjectsTbody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            </div>
+
+        </div>
+    </div> 
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAKcDaMyuZj4-ssBVmydjsyiJV_6tlZCPM",
+    authDomain: "matareya-institute.firebaseapp.com",
+    databaseURL: "https://matareya-institute-default-rtdb.firebaseio.com",
+    projectId: "matareya-institute",
+    storageBucket: "matareya-institute.firebasestorage.app",
+    messagingSenderId: "413475082085",
+    appId: "1:413475082085:web:71673ba92b969ddceedb8c"
+  };
+  // تهيئة الفايربيز
+  firebase.initializeApp(firebaseConfig);
+</script>
+    <!-- ضع الزر أولاً ليقرأه المتصفح -->
+    <button id="scrollToTopBtn" class="scroll-to-top" title="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- ثم استدعِ الجافاسكريبت في النهاية تماماً -->
+        <!-- ==================== حاوية نظام إثبات القيد الإلكتروني (بنفس تصميم الاستمارة) ==================== -->
+<div id="enrollmentCertSection" class="special-page-container" style="display: none;">
+    <div class="form-container typing-container" style="margin: 100px auto 40px; max-width: 800px;">
+       <form id="enrollmentCertForm">
+    
+    <h3 style="color: #00f2fe; margin-bottom: 20px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">البيانات الأساسية للطالب</h3>
+    
+    <div class="input-group">
+        <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الاسم الرباعي (كما بشهادة الميلاد)</label>
+        <input type="text" id="certInputName" required placeholder="أدخل اسمك الرباعي كاملاً">
+    </div>
+    
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div class="input-group" style="flex: 1; min-width: 200px;">
+            <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الرقم القومي (14 رقم)</label>
+            <input type="text" id="certInputNID" required maxlength="14" placeholder="أدخل 14 رقم">
+        </div>
+        <div class="input-group" style="flex: 1; min-width: 200px;">
+            <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">كود الطالب</label>
+            <input type="number" id="certInputCode" required placeholder="أدخل الكود الخاص بك">
+        </div>
+    </div>
+
+  <h3 style="color: #00f2fe; margin-bottom: 20px; margin-top: 30px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">بيانات القيد بالمعهد</h3>
+    
+    <div class="input-group">
+        <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">اسم المعهد</label>
+        <select id="certInputInst" required>
+            <option value="" disabled selected>1. اختر المعهد أولاً...</option>
+            <option value="المعهد الفنى الصناعى بالمطريه">المعهد الفني الصناعي بالمطرية</option>
+            <option value="المعهد الفنى التجارى بالمطريه">المعهد الفني التجاري بالمطرية</option>
+            <option value="المعهد الفنى الصناعى بشبرا">المعهد الفني الصناعي بشبرا</option>
+            <option value="المعهد الفنى التجارى بشبرا">المعهد الفني التجاري بشبرا</option>
+            <option value="المعهد الفنى للسياحه والفنادق بالمطريه">المعهد الفني للسياحة والفنادق بالمطرية</option>
+            <option value="المعهد الفنى للرى والصرف والمساحه بالمطريه">المعهد الفني للري والصرف والمساحة بالمطرية</option>
+        </select>
+    </div>
+
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div class="input-group" style="flex: 1; min-width: 200px;">
+            <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الفرقة الدراسية</label>
+            <select id="certInputYear" required disabled style="cursor: not-allowed;">
+                <option value="" disabled selected>2. اختر الفرقة...</option>
+            </select>
+        </div>
+        <div class="input-group" style="flex: 1; min-width: 200px;">
+            <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الشعبة / التخصص</label>
+            <select id="certInputDept" required disabled style="cursor: not-allowed;">
+                <option value="" disabled selected>3. اختر الشعبة...</option>
+            </select>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div class="input-group" style="flex: 1; min-width: 200px;">
+    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">حالة الطالب</label>
+    <select id="certInputStatus" required>
+        <option value="" disabled selected>اختر الحالة...</option>
+        <option value="مستجد">مستجد</option>
+        <option value="باقي إعادة">باقي إعادة</option>
+    </select>
+</div>
+        <div class="input-group" style="flex: 1; min-width: 200px;">
+            <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">العام الدراسي</label>
+           <input type="text" id="certInputAcademicYear" required readonly style="background-color: #e9ecef; cursor: not-allowed; font-weight: bold; text-align: center; color: #333;" placeholder="2026/2025">
+        </div>
+    </div>
+
+    <button type="submit" id="saveCertBtn" class="colorful-btn green-btn" style="width: 100%; max-width: 350px; height: 60px; margin: 30px auto 0; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 10px;">
+        <i class="fa-solid fa-save" style="font-size: 20px; margin-bottom: 0;"></i>
+        <span style="font-size: 16px;">حفظ واعتماد البيانات</span>
+    </button>
+
+    <button type="button" id="printCertActionBtn" class="colorful-btn" style="width: 100%; max-width: 350px; height: 60px; margin: 15px auto 0; display: none; background: #3498db; border-color: #3498db; flex-direction: row; justify-content: center; align-items: center; gap: 10px;">
+        <i class="fa-solid fa-print" style="font-size: 20px; margin-bottom: 0;"></i>
+        <span style="font-size: 16px;">طباعة إثبات القيد الفورية</span>
+    </button>
+</form>
+        
+        <div id="certSuccessMessage" class="hidden-block" style="text-align: center; color: #2ecc71; margin-top: 20px;">
+            <i class="fa-solid fa-circle-check" style="font-size: 40px; margin-bottom: 10px;"></i>
+            <p style="font-weight: bold; font-size: 18px;">تم حفظ بيانات الإثبات بنجاح! يرجى الطباعة الآن.</p>
+            <div style="margin-top: 15px; background: rgba(231, 76, 60, 0.1); border-right: 4px solid #e74c3c; padding: 10px; color: #e74c3c; text-align: right;">
+                <i class="fa-solid fa-triangle-exclamation"></i> <b>تنبيه هام:</b> يرجى التوجه بالورقة المطبوعة لشئون الطلاب لختمها واعتمادها.
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ================= بداية قالب طباعة إثبات القيد الجديد (المعدل والمضغوط لصفحة واحدة) ================= -->
+<style>
+    /* 1. التعديلات السحرية لضمان الطباعة في ورقة واحدة وعدم ترحيل أي عنصر */
+    /* ========================================================= */
+    /* 1. التعديلات السحرية لضمان الطباعة في ورقة واحدة وعدم ترحيل أي عنصر */
+    /* ========================================================= */
+    @media print {
+        @page {
+            size: A4;
+            margin: 0mm; 
+        }
+        
+        body, html {
+            height: 100% !important; /* تم التعديل من vh إلى % */
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            background: white !important;
+        }
+
+        /* هذا السطر مهم جداً: يقوم بإخفاء أي عنصر في الموقع ما عدا منطقة الطباعة لمنع ترحيل أي فراغ لورقة ثانية */
+        body > *:not(#printCertArea) {
+            display: none !important;
+        }
+
+        #printCertArea {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important; 
+            margin: 0 !important;
+            padding: 20px !important; 
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            page-break-inside: avoid !important;
+            /* الأسطر الثلاثة القادمة هي السر لتثبيت التوقيعات بالأسفل */
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        .cert-linear-barcode-container {
+    display: flex !important;
+    justify-content: flex-end !important; /* في اللغة العربية (RTL)، flex-end يدفعه لليسار تماماً */
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    padding-left: 20px !important; /* إبعاده عن حافة الورقة اليسرى قليلاً */
+}
+.cert-linear-barcode-container img {
+    width: 160px !important;  /* العرض يمثل نسبة 5 */
+    height: 42px !important;  /* الطول يمثل نسبة 3 */
+    object-fit: fill !important; /* ليملأ مساحة المستطيل بالكامل دون زيادة أو نقصان */
+}
+        .cert-paragraphs-holder p {
+            margin: 6px 0 !important; /* تقليل المسافات بين سطور البراجراف */
+        }
+        .cert-header-divider-line {
+            margin: 10px 0 !important;
+        }
+    }
+
+    /* ========================================================= */
+    /* 2. تنسيق السطر اللي بيجمع العنوان والـ Qr Code الجديد */
+    /* ========================================================= */
+    .cert-title-qr-wrapper {
+        display: flex;
+        justify-content: center; /* وضع العنوان في المنتصف تماماً */
+        align-items: center;
+        position: relative; /* علشان نثبت الـ QR على اليمين */
+        margin: 10px 0;
+    }
+    
+    .cert-title-qr-wrapper .cert-document-main-title {
+        margin: 0; 
+    }
+
+    .cert-title-qr-wrapper #certCenterBarcodeImg {
+        position: absolute;
+        left: 20px;  /* تم تغييره إلى اليسار (الشمال) */
+        right: auto; /* تم إيقاف تأثير اليمين */
+        width: 55px; 
+        height: 55px;
+    }
+    /* 3. تنسيق السطر اللي بيجمع جملة الاحترام والتاريخ */
+    .cert-closing-date-wrapper {
+        display: flex;
+        justify-content: space-between; /* توزيع الجملتين يمين وشمال */
+        align-items: center;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    /* 4. تنسيق التوقيعات علشان تطلع لفوق وتاخد مساحة أقل */
+    .cert-signatures-and-dates-footer {
+        margin-top: 15px;
+        border-top: 2px dashed #ccc; /* خط فاصل خفيف يلم الشكل ويفصل التوقيعات */
+        padding-top: 15px;
+    }
+    
+    .cert-signatures-columns-row {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+    
+    .cert-signature-column-item {
+        text-align: center;
+    }
+    /* إعدادات صورتين اللوجو (الكلية والوزارة) */
+.cert-college-logo, 
+.cert-ministry-logo {
+    width: 130px !important;    /* هنا بتكبر العرض زي ما إنت عايز (جربت 150px كمثال ممتاز) */
+    height: 130px !important;   /* هنا بتكبر الطول بنفس القيمة علشان الصورة متتمطش */
+    margin-top: -15px !important; /* الســـر هنــــا: المسافة بالسالب بتسحب الصورة لفوق */
+    margin-bottom: 10px !important; /* بنعمل مسافة أمان بين الصورة والكلام علشان ميتزنقوش */
+    object-fit: contain !important; /* بيحافظ على جودة الصورة بدون تشويه */
+}
+</style>
+
+<div id="printCertArea" class="cert-print-only">
+    
+    <!-- منطقة الهيدر (المعدلة بالتفصيل الممل) -->
+    <div class="cert-header-wrapper" style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 10px; width: 100%;">
+        
+        <!-- البلوك الأيمن: الشعار والنص تحته -->
+        <div class="cert-header-right-block" style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 33%;">
+            <img src="images.jpg" alt="شعار الكلية التكنولوجية" class="cert-college-logo">
+            <div class="cert-header-text-lines" style="display: flex; flex-direction: column; font-size: 14px; font-weight: bold; line-height: 1.4;">
+                <span>الكلية التكنولوجية بالمطرية</span>
+                <span id="printHeaderInstName">المعهد الفنى الصناعى بالمطرية</span>
+                <span>قسم شئون الطلاب</span>
+            </div>
+        </div>
+        
+        <!-- البلوك الأوسط: الـ QR Code (لم يتغير مكانه لكن تم توسيطه بدقة) -->
+        <div class="cert-header-center-block" style="display: flex; justify-content: center; align-items: center; width: 33%;">
+            <img id="certBarcodeImg" src="images.jpg" alt="Big QR Code" style="width: 140px; height: 140px; object-fit: contain;">
+        </div>
+        
+        <!-- البلوك الأيسر: الشعار والنص الإنجليزي تحته -->
+        <div class="cert-header-left-block" style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 33%;">
+           <img src="1429703721.jpg" alt="شعار الوزارة" class="cert-ministry-logo">
+            <div class="cert-header-text-lines-en" style="display: flex; flex-direction: column; font-size: 14px; font-weight: bold; line-height: 1.4;">
+                <span>Matareya Technological College</span>
+                <span id="printHeaderInstNameEng">Industrial Technical Institute</span>
+                <span>Student Affairs Department</span>
+            </div>
+        </div>
+    </div>
+
+    <hr class="cert-header-divider-line">
+
+    <div class="cert-linear-barcode-container">
+    <!-- صورة الباركود نفسها -->
+    <img id="certLinearBarcodeImg" src="https://bwipjs-api.metafloor.com/?bcid=code128&text=124112168&scaleX=1&scaleY=0.5&includetext=false" alt="Linear Barcode">
+    
+    <!-- هذا هو العنصر الجديد الذي سيعرض كود الطالب بشكل منفصل وواضح جداً -->
+    <span id="certPrintedStudentCode" class="barcode-student-number">124112168</span>
+</div>
+
+    
+    <!-- العنوان مع الـ QR الصغير على الشمال -->
+    <div class="cert-title-qr-wrapper" style="display: flex; justify-content: center; position: relative; margin-top: -10px; margin-bottom: 5px;">
+        <div class="cert-document-main-title">اثبـــــــــات قيـــــــــد</div>
+    </div>
+
+    <div class="cert-document-body-content">
+        <div class="cert-destination-title">الى من يهمه الأمـــــــر</div>
+        <div class="cert-salutation-text">تحيه طيبة و بعد,,,,,,</div>
+        
+        <div class="cert-paragraphs-holder">
+            <p>نفيد علم سيادتكم بأن الطالب / <strong id="printBodyStuName"></strong></p>
+            <p>مقيد بالمعهد <strong id="printBodyInstName"></strong> ضمن الفرقة (<strong id="printBodyYear"></strong>) شعبة (<strong id="printBodyDept"></strong> - <strong id="printBodyStatus"></strong>) عن العام الدراسى (<strong class="cert-academic-year">2026/2025</strong>)</p>
+            <p>و قد اعطى له هذا البيان بناءً على طلبة دون ادنى مسئوليه قانونية على المعهد.</p>
+            <p>وقد سدد الرسوم بحوالة رقم (....) بتاريخ (.....) بمبلغ (2.5 جنيها فقط لا غير)</p>
+        </div>
+        
+        <!-- التعديل الثاني: جملة الاحترام والتاريخ في سطر واحد لتوفير المساحة -->
+        <div class="cert-closing-date-wrapper" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <div class="cert-closing-respect-text" style="text-align: center; width: 100%; margin-bottom: 5px;">و تفضلوا بقبول فائق الاحترام</div>
+            <div class="cert-date-released-row" style="text-align: right; width: 100%;">
+                تم تحرير الوثيقة بتاريخ: <strong id="printDocDate"></strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- التعديل الرابع: رفع التوقيعات لأعلى وجعلها متلاصقة لعدم كسر الصفحة -->
+   <!-- التعديل الرابع: دفع التوقيعات لأسفل الصفحة دائماً -->
+    <div class="cert-signatures-and-dates-footer" style="margin-top: auto; border-top: 2px dashed #ccc; padding-top: 15px;">
+        <div class="cert-signatures-columns-row">
+            <div class="cert-signature-column-item">
+                <span class="cert-signature-role-title">شئون الطلاب</span>
+                <div class="signature-scribble">Ahmed Yasser</div>
+            </div>
+            
+            <div class="cert-signature-column-item">
+                <span class="cert-signature-role-title">رئيس القسم</span>
+                <div class="cert-signature-blank-space"></div>
+            </div>
+            
+            <div class="cert-signature-column-item">
+                <span class="cert-signature-role-title">عميد المعهد</span>
+                <div class="cert-signature-blank-space"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div id="instituteCardSection" class="special-page-container" style="display: none;">
+    <div class="form-container typing-container" style="margin: 100px auto 40px; max-width: 800px;">
+       <form id="instituteCardForm">
+    
+            <h3 style="color: #00f2fe; margin-bottom: 20px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">بيانات استخراج كارنيه المعهد</h3>
+            
+            <div class="input-group">
+                <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الاسم الرباعي</label>
+                <input type="text" id="cardInputName" required placeholder="أدخل اسمك الرباعي كاملاً">
+            </div>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الرقم القومي (14 رقم)</label>
+                    <input type="text" id="cardInputNID" required maxlength="14" minlength="14" pattern="[0-9]{14}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="أدخل 14 رقم (أرقام فقط)">
+                </div>
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الصورة الشخصية (للكارنيه)</label>
+                    <input type="file" id="cardInputPhoto" accept="image/*" required style="background: rgba(255,255,255,0.1); padding: 9px;">
+                </div>
+            </div>
+
+            <h3 style="color: #00f2fe; margin-bottom: 20px; margin-top: 30px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">بيانات المعهد</h3>
+            
+            <div class="input-group">
+                <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">اسم المعهد</label>
+                <select id="cardInputInst" required>
+                    <option value="" disabled selected>1. اختر المعهد أولاً...</option>
+                    <option value="المعهد الفنى الصناعى بالمطريه">المعهد الفني الصناعي بالمطرية</option>
+                    <option value="المعهد الفنى التجارى بالمطريه">المعهد الفني التجاري بالمطرية</option>
+                    <option value="المعهد الفنى الصناعى بشبرا">المعهد الفني الصناعي بشبرا</option>
+                    <option value="المعهد الفنى التجارى بشبرا">المعهد الفني التجاري بشبرا</option>
+                    <option value="المعهد الفنى للسياحه والفنادق بالمطريه">المعهد الفني للسياحة والفنادق بالمطرية</option>
+                    <option value="المعهد الفنى للرى والصرف والمساحه بالمطريه">المعهد الفني للري والصرف والمساحة بالمطرية</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الفرقة الدراسية</label>
+                    <select id="cardInputYear" required disabled style="cursor: not-allowed;">
+                        <option value="" disabled selected>2. اختر الفرقة...</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الشعبة / التخصص</label>
+                    <select id="cardInputDept" required disabled style="cursor: not-allowed;">
+                        <option value="" disabled selected>3. اختر الشعبة...</option>
+                    </select>
+                </div>
+            </div>
+<div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الحالة</label>
+                    <select id="cardInputStatus" required>
+                        <option value="" disabled selected>اختر الحالة...</option>
+                        <option value="مستجد">مستجد</option>
+                        <option value="باقي للإعادة">باقي للإعادة</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">العام الدراسي</label>
+                    <input type="text" id="cardInputAcademicYear" value="2026/2025" readonly style="background-color: #e9ecef; cursor: not-allowed; font-weight: bold; text-align: center; color: #333;">
+                </div>
+            </div>
+            <button type="submit" id="saveCardBtn" class="colorful-btn green-btn" style="width: 100%; max-width: 350px; height: 60px; margin: 30px auto 0; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-save" style="font-size: 20px; margin-bottom: 0;"></i>
+                <span style="font-size: 16px;">حفظ واعتماد البيانات</span>
+            </button>
+
+            <div id="printCardContainer" style="display: none; text-align: center; margin-top: 20px;">
+                <button type="button" id="printCardActionBtn" class="colorful-btn" style="width: 100%; max-width: 350px; height: 60px; margin: 0 auto; background: #9b59b6; border-color: #9b59b6; flex-direction: row; justify-content: center; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-qrcode" style="font-size: 20px; margin-bottom: 0;"></i>
+                    <span style="font-size: 16px;">طباعة الـ QR Code</span>
+                </button>
+                <div style="margin-top: 15px; background: rgba(46, 204, 113, 0.1); border-right: 4px solid #2ecc71; padding: 10px; color: #2ecc71; font-weight: bold;">
+                    <i class="fa-solid fa-circle-info"></i> يرجى التوجه لشئون الطلبة لاستلام الكارنيه بالـ QR الخاص بك.
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="printCardQrArea" class="cert-print-only">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+        <h2 style="margin-bottom: 20px; font-weight: 900; font-size: 24px;">QR Code كارنيه المعهد</h2>
+        <img id="cardGeneratedQrImg" src="" alt="Card QR Code" style="width: 250px; height: 250px; object-fit: contain; margin-bottom: 20px;">
+        <div style="font-size: 22px; font-weight: bold; letter-spacing: 5px; font-family: monospace;">
+            رقم الكود: <span id="cardRandomNumberTxt"></span>
+        </div>
+    </div>
+</div>
+<div id="materialsCdSection" class="special-page-container" style="display: none;">
+    <div class="form-container typing-container" style="margin: 100px auto 40px; max-width: 900px;">
+        
+        <form id="materialsCdForm">
+            <h3 style="color: #00f2fe; margin-bottom: 20px; border-bottom: 1px solid #00f2fe; padding-bottom: 10px;">التحقق من بيانات اسطوانة المواد</h3>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الرقم القومي (14 رقم)</label>
+                    <input type="text" id="cdInputNID" required maxlength="14" placeholder="أدخل 14 رقم">
+                </div>
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">الاسم رباعي</label>
+                    <input type="text" id="cdInputName" required placeholder="أدخل اسمك الرباعي">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">كود الطالب</label>
+                    <input type="number" id="cdInputStuCode" required placeholder="أدخل كود الطالب">
+                </div>
+                <div class="input-group" style="flex: 1; min-width: 200px;">
+                    <label style="color: #00f2fe; font-size: 16px; font-weight: bold;">كود المواد</label>
+                    <input type="text" id="cdInputMatCode" required placeholder="أدخل كود المواد الخاصة بك">
+                </div>
+            </div>
+
+            <button type="submit" id="verifyCdBtn" class="colorful-btn green-btn" style="width: 100%; max-width: 350px; height: 60px; margin: 30px auto 0; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-check-double" style="font-size: 20px; margin-bottom: 0;"></i>
+                <span style="font-size: 16px;" id="verifyBtnText">التحقق من البيانات</span>
+            </button>
+        </form>
+
+        <div id="cdResultSection" class="hidden-block" style="display: none; margin-top: 30px;">
+            <div style="text-align: center; color: #2ecc71; margin-bottom: 25px;">
+                <i class="fa-solid fa-circle-check" style="font-size: 40px; margin-bottom: 10px;"></i>
+                <p style="font-weight: bold; font-size: 20px; text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);">تم التحقق من البيانات بنجاح!</p>
+            </div>
+
+            <h3 style="color: #FFD700; margin-bottom: 20px; border-bottom: 1px dashed #FFD700; padding-bottom: 10px; text-align: right;">بيانات الطالب والمواد المعتمدة</h3>
+            
+            <div class="cd-data-grid">
+                <div class="cd-data-item"><span>اسم الطالب:</span> <strong id="resCdName"></strong></div>
+                <div class="cd-data-item"><span>الرقم القومي:</span> <strong id="resCdNID"></strong></div>
+                <div class="cd-data-item"><span>كود الطالب:</span> <strong id="resCdStuCode"></strong></div>
+                
+                <div class="cd-data-item"><span>المعهد الفني:</span> <strong>الصناعي بالمطرية</strong></div>
+                <div class="cd-data-item"><span>الفرقة:</span> <strong>الثانية</strong></div>
+                <div class="cd-data-item"><span>الترم:</span> <strong>الأول</strong></div>
+                
+                <div class="cd-data-item"><span>الشعبة:</span> <strong>تشغيل وتشكيل</strong></div>
+                <div class="cd-data-item"><span>المهندس:</span> <strong>أحمد ياسر</strong></div>
+                <div class="cd-data-item"><span>المواد المحددة:</span> <strong style="color:#00f2fe;">6 مواد</strong></div>
+                
+                <div class="cd-data-item" style="grid-column: span 3; text-align: center; background: rgba(231, 76, 60, 0.1);">
+                    <span>باقي المواد:</span> <strong style="color: #e74c3c;">مادة واحدة (تخلفات)</strong>
+                </div>
+            </div>
+
+            <button type="button" id="downloadCdBtn" class="colorful-btn blue-btn" style="width: 100%; max-width: 400px; height: 60px; margin: 30px auto 0; background: linear-gradient(135deg, #8e2de2, #4facfe); border-color: #8e2de2; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(142, 45, 226, 0.4);">
+                <i class="fa-solid fa-cloud-arrow-down" style="font-size: 20px; margin-bottom: 0;"></i>
+                <span style="font-size: 16px;">تحميل الاسطوانة (PDF & Media)</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+</div>
+<div id="newsMainPage" class="special-page-container" style="display: none;">
+    <div class="special-page-content full-width-news-content" style="margin: 100px auto 0;">
+        <h2 class="magic-title" style="text-align: center; border-right: none;">أحدث الأخبار والفعاليات بالمعاهد</h2>
+        <div id="newsTickersContainer"></div>
+    </div>
+</div>
+
+<div id="newsDetailsPage" class="special-page-container" style="display: none;">
+    <div class="special-page-content full-width-news-content" style="margin: 100px auto 0;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+            <h2 class="magic-title" id="detailsInstituteTitle" style="margin-bottom: 0;">أخبار المعهد</h2>
+            <button id="backToMainNewsBtn" class="colorful-btn red-btn" style="height: auto; padding: 10px 20px; flex-direction: row; gap: 10px; width: auto;">
+                <i class="fa-solid fa-arrow-right"></i><span>الرجوع للأخبار الرئيسية</span>
+            </button>
+        </div>
+
+        <div class="search-wrapper" style="max-width: 500px; margin: 0 auto 40px auto; background: rgba(0,0,0,0.8); border-color: #00f2fe;">
+            <input type="text" id="newsSpecificSearch" placeholder="ابحث في أخبار هذا المعهد (مثال: مسابقة SolidWorks)...">
+            <button class="search-action-btn"><span class="material-symbols-outlined">search</span></button>
+        </div>
+
+        <div class="news-grid" id="newsDetailsGrid"></div>
+        
+        <div id="noNewsFoundMsg" class="hidden-block" style="text-align: center; color: #e74c3c; font-weight: bold; font-size: 18px; margin-top: 20px;">
+            عفواً، لا توجد أخبار مطابقة لكلمة البحث.
+        </div>
+    </div>
+</div>
+ <div class="universal-sticky-footer">
+        <p>جميع الحقوق محفوظة &copy; 2026 - الكلية التكنولوجية بالمطرية | تصميم وتطوير <span style="color: #4facfe;">Ahmed Yasser</span></p>
+    </div>
+
+<!-- ================= نهاية قالب طباعة إثبات القيد ================= -->
+    <script src="script.js"></script>
+    
+ 
+</body>
+</html>
